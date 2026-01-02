@@ -1,0 +1,2322 @@
+﻿<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>موسوعة الألوان الشاملة - النسخة الكاملة</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        /* ===== إعدادات عامة ===== */
+        :root {
+            --primary: #6d5dfc;
+            --secondary: #43c5f4;
+            --dark: #1e1e2e;
+            --light: #f8f9fa;
+            --success: #4cd964;
+            --warning: #ffcc00;
+            --danger: #ff3b30;
+            --purple: #9d4edd;
+            --pink: #ff6b9d;
+            --teal: #20c997;
+            --gold: #FFD700;
+            --silver: #C0C0C0;
+            --orange: #FFA500;
+            --green: #32CD32;
+            --blue: #1E90FF;
+            --red: #FF4500;
+            --pink-light: #FFB6C1;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background-color: #0a0a1a;
+            color: #f0f0f0;
+            line-height: 1.6;
+            min-height: 100vh;
+            padding-bottom: 50px;
+            overflow-x: hidden;
+        }
+
+        .container {
+            max-width: 1800px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        /* ===== الهيدر ===== */
+        header {
+            background: linear-gradient(135deg, #000428, #004e92, #000428);
+            color: white;
+            padding: 25px 0;
+            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.5);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+
+        .header-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+            .logo i {
+                font-size: 2.5rem;
+                color: var(--secondary);
+            }
+
+            .logo h1 {
+                font-size: 1.8rem;
+                font-weight: 700;
+            }
+
+            .logo span {
+                color: var(--secondary);
+            }
+
+        /* ===== شريط البحث ===== */
+        .search-container {
+            flex-grow: 1;
+            max-width: 600px;
+            margin: 0 30px;
+        }
+
+        .search-box {
+            display: flex;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 50px;
+            overflow: hidden;
+            padding: 5px;
+            border: 1px solid rgba(255, 255, 255, 0.2);
+        }
+
+            .search-box input {
+                flex-grow: 1;
+                background: transparent;
+                border: none;
+                padding: 12px 20px;
+                color: white;
+                font-size: 1rem;
+                outline: none;
+            }
+
+                .search-box input::placeholder {
+                    color: rgba(255, 255, 255, 0.7);
+                }
+
+            .search-box button {
+                background: var(--primary);
+                border: none;
+                color: white;
+                padding: 12px 25px;
+                border-radius: 50px;
+                cursor: pointer;
+                transition: all 0.3s ease;
+                font-weight: bold;
+            }
+
+                .search-box button:hover {
+                    background: #5a4df5;
+                    transform: scale(1.05);
+                }
+
+        /* ===== قسم الفلاتر ===== */
+        .filters {
+            background: rgba(20, 20, 40, 0.9);
+            backdrop-filter: blur(10px);
+            padding: 25px;
+            margin: 30px 0;
+            border-radius: 20px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.4);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .filter-categories {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 12px;
+            margin-bottom: 20px;
+            justify-content: center;
+        }
+
+        .filter-btn {
+            padding: 10px 25px;
+            border: 2px solid rgba(255, 255, 255, 0.2);
+            background: rgba(30, 30, 60, 0.9);
+            border-radius: 50px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-weight: 600;
+            color: #e0e0ff;
+        }
+
+            .filter-btn.active {
+                background: var(--primary);
+                color: white;
+                border-color: var(--primary);
+                box-shadow: 0 5px 15px rgba(109, 93, 252, 0.5);
+            }
+
+            .filter-btn:hover:not(.active) {
+                background: rgba(109, 93, 252, 0.4);
+                transform: translateY(-3px);
+                border-color: rgba(109, 93, 252, 0.5);
+            }
+
+        /* ===== إحصائيات الألوان ===== */
+        .color-stats {
+            display: flex;
+            justify-content: space-around;
+            background: rgba(20, 20, 40, 0.9);
+            padding: 30px;
+            border-radius: 20px;
+            margin: 30px 0;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.4);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(10px);
+            flex-wrap: wrap;
+            gap: 30px;
+        }
+
+        .stat-item {
+            text-align: center;
+            flex: 1;
+            min-width: 180px;
+        }
+
+        .stat-value {
+            font-size: 2.8rem;
+            font-weight: bold;
+            color: var(--secondary);
+            text-shadow: 0 0 15px rgba(67, 197, 244, 0.6);
+        }
+
+        .stat-label {
+            color: #b8b8ff;
+            font-size: 1.1rem;
+            margin-top: 10px;
+        }
+
+        /* ===== قسم طريقة الاستخدام ===== */
+        .usage-section {
+            background: rgba(20, 20, 40, 0.9);
+            backdrop-filter: blur(10px);
+            padding: 35px;
+            margin: 40px 0;
+            border-radius: 25px;
+            box-shadow: 0 15px 40px rgba(0, 0, 0, 0.5);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .usage-steps {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 25px;
+            margin-top: 30px;
+        }
+
+        .usage-step {
+            background: rgba(30, 30, 60, 0.9);
+            padding: 25px;
+            border-radius: 15px;
+            border: 1px solid rgba(109, 93, 252, 0.4);
+            transition: all 0.3s ease;
+        }
+
+            .usage-step:hover {
+                transform: translateY(-5px);
+                border-color: var(--primary);
+                box-shadow: 0 10px 25px rgba(109, 93, 252, 0.3);
+            }
+
+        .step-icon {
+            font-size: 2.2rem;
+            color: var(--secondary);
+            margin-bottom: 15px;
+        }
+
+        .usage-step h3 {
+            color: var(--secondary);
+            margin-bottom: 15px;
+            font-size: 1.3rem;
+        }
+
+        .usage-step ul {
+            color: #b8b8ff;
+            padding-right: 20px;
+            line-height: 1.8;
+        }
+
+        .usage-tips {
+            margin-top: 40px;
+            padding: 25px;
+            background: rgba(109, 93, 252, 0.15);
+            border-radius: 15px;
+            border-right: 5px solid var(--primary);
+        }
+
+        /* ===== قسم الألوان ===== */
+        .color-section {
+            margin: 60px 0;
+        }
+
+        .section-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 35px;
+            padding-bottom: 15px;
+            border-bottom: 3px solid var(--primary);
+        }
+
+        .section-title {
+            font-size: 2.2rem;
+            color: var(--secondary);
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+            .section-title i {
+                font-size: 2rem;
+            }
+
+        .colors-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+            gap: 35px;
+        }
+
+        .color-card {
+            background: rgba(30, 30, 60, 0.9);
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.4);
+            transition: all 0.4s ease;
+            border: 1px solid rgba(255, 255, 255, 0.15);
+            backdrop-filter: blur(10px);
+        }
+
+            .color-card:hover {
+                transform: translateY(-15px) scale(1.03);
+                box-shadow: 0 20px 50px rgba(0, 0, 0, 0.6);
+                border-color: rgba(109, 93, 252, 0.6);
+            }
+
+        .color-preview {
+            height: 200px;
+            position: relative;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .color-code {
+            background: rgba(0, 0, 0, 0.85);
+            color: white;
+            padding: 12px 20px;
+            border-radius: 10px;
+            font-family: monospace;
+            font-size: 1.3rem;
+            font-weight: bold;
+            letter-spacing: 1px;
+            backdrop-filter: blur(5px);
+            border: 1px solid rgba(255, 255, 255, 0.25);
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.3);
+        }
+
+        .color-info {
+            padding: 25px;
+        }
+
+        .color-name {
+            font-size: 1.5rem;
+            font-weight: 800;
+            margin-bottom: 10px;
+            color: white;
+            text-shadow: 0 2px 4px rgba(0, 0, 0, 0.3);
+        }
+
+        .color-category {
+            display: inline-block;
+            background: rgba(109, 93, 252, 0.25);
+            color: var(--secondary);
+            padding: 8px 18px;
+            border-radius: 50px;
+            font-size: 1rem;
+            font-weight: 700;
+            margin-bottom: 15px;
+            border: 1px solid rgba(109, 93, 252, 0.4);
+        }
+
+        .color-tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            margin-top: 15px;
+        }
+
+        .color-tag {
+            background: rgba(255, 255, 255, 0.15);
+            padding: 6px 14px;
+            border-radius: 20px;
+            font-size: 0.85rem;
+            color: #c8c8ff;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        /* ===== أقسام خاصة ===== */
+        .night-colors .color-preview {
+            background: linear-gradient(135deg, var(--color1), var(--color2), var(--color3));
+        }
+
+        .sunrise-colors .color-preview {
+            background: linear-gradient(135deg, var(--color1), var(--color2), var(--color3), var(--color4));
+        }
+
+        .gradient-colors .color-preview {
+            background: var(--gradient);
+        }
+
+        .glowing-colors .color-preview {
+            background: var(--color);
+            box-shadow: inset 0 0 60px rgba(255, 255, 255, 0.3), 0 0 40px var(--color);
+            animation: glow 2s infinite alternate;
+        }
+
+        @keyframes glow {
+            from {
+                box-shadow: inset 0 0 40px rgba(255, 255, 255, 0.2), 0 0 25px var(--color);
+            }
+
+            to {
+                box-shadow: inset 0 0 60px rgba(255, 255, 255, 0.4), 0 0 45px var(--color);
+            }
+        }
+
+        /* ===== لوحة الألوان المفضلة ===== */
+        .palette-section {
+            background: rgba(20, 20, 40, 0.9);
+            backdrop-filter: blur(10px);
+            padding: 35px;
+            margin: 40px 0;
+            border-radius: 25px;
+            box-shadow: 0 15px 40px rgba(0, 0, 0, 0.5);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .palette-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 25px;
+        }
+
+        .palette-title {
+            font-size: 1.9rem;
+            color: var(--gold);
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .palette-colors {
+            display: flex;
+            height: 130px;
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: 0 10px 35px rgba(0, 0, 0, 0.6);
+        }
+
+        .palette-color {
+            flex-grow: 1;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.4s ease;
+            position: relative;
+            cursor: pointer;
+        }
+
+            .palette-color:hover {
+                flex-grow: 2;
+                z-index: 10;
+            }
+
+        .palette-color-code {
+            background: rgba(0, 0, 0, 0.85);
+            color: white;
+            padding: 10px 15px;
+            border-radius: 8px;
+            font-family: monospace;
+            opacity: 0;
+            transition: opacity 0.3s ease;
+            font-weight: bold;
+            font-size: 1rem;
+        }
+
+        .palette-color:hover .palette-color-code {
+            opacity: 1;
+        }
+
+        /* ===== أزرار التحكم ===== */
+        .controls {
+            display: flex;
+            justify-content: center;
+            gap: 25px;
+            margin: 35px 0;
+            flex-wrap: wrap;
+        }
+
+        .control-btn {
+            background: linear-gradient(135deg, var(--primary), var(--purple));
+            color: white;
+            border: none;
+            padding: 16px 35px;
+            border-radius: 50px;
+            cursor: pointer;
+            font-weight: bold;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            font-size: 1.2rem;
+            box-shadow: 0 10px 25px rgba(109, 93, 252, 0.4);
+        }
+
+            .control-btn:hover {
+                transform: translateY(-8px) scale(1.05);
+                box-shadow: 0 20px 40px rgba(109, 93, 252, 0.6);
+            }
+
+        /* ===== تذييل الصفحة ===== */
+        footer {
+            text-align: center;
+            margin-top: 70px;
+            color: #8a9bb2;
+            font-size: 1rem;
+            padding-top: 35px;
+            border-top: 2px solid rgba(255, 255, 255, 0.15);
+        }
+
+        /* ===== رسالة التنبيه ===== */
+        .alert {
+            position: fixed;
+            bottom: 40px;
+            left: 50%;
+            transform: translateX(-50%);
+            background: rgba(20, 20, 40, 0.95);
+            color: white;
+            padding: 20px 40px;
+            border-radius: 15px;
+            box-shadow: 0 15px 40px rgba(0, 0, 0, 0.5);
+            z-index: 1001;
+            opacity: 0;
+            transition: opacity 0.3s ease;
+            border: 1px solid rgba(109, 93, 252, 0.4);
+            backdrop-filter: blur(15px);
+        }
+
+            .alert.show {
+                opacity: 1;
+            }
+
+        /* ===== التجاوب مع الشاشات المختلفة ===== */
+        @media (max-width: 1400px) {
+            .colors-grid {
+                grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            }
+        }
+
+        @media (max-width: 1000px) {
+            .header-content {
+                flex-direction: column;
+                gap: 20px;
+            }
+
+            .search-container {
+                max-width: 100%;
+                margin: 10px 0;
+            }
+
+            .colors-grid {
+                grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            }
+        }
+
+        @media (max-width: 700px) {
+            .colors-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .filter-categories {
+                justify-content: center;
+            }
+
+            .palette-colors {
+                height: 100px;
+            }
+
+            .control-btn {
+                padding: 14px 25px;
+                font-size: 1.1rem;
+            }
+
+            .stat-value {
+                font-size: 2.2rem;
+            }
+
+            .section-title {
+                font-size: 1.8rem;
+            }
+        }
+
+        /* ===== تأثيرات إضافية ===== */
+        .starry-bg {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -1;
+            opacity: 0.4;
+            pointer-events: none;
+        }
+
+        .color-actions {
+            display: flex;
+            gap: 12px;
+            margin-top: 25px;
+        }
+
+        .color-action-btn {
+            flex-grow: 1;
+            padding: 14px;
+            border-radius: 12px;
+            border: none;
+            cursor: pointer;
+            font-weight: bold;
+            transition: all 0.3s ease;
+            font-size: 1rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+        }
+
+        .copy-btn {
+            background: linear-gradient(135deg, var(--primary), #5a4df5);
+            color: white;
+        }
+
+            .copy-btn:hover {
+                background: linear-gradient(135deg, #5a4df5, #4a3df0);
+                transform: translateY(-3px);
+            }
+
+        .add-btn {
+            background: linear-gradient(135deg, var(--teal), #1bb389);
+            color: white;
+        }
+
+            .add-btn:hover {
+                background: linear-gradient(135deg, #1bb389, #16a078);
+                transform: translateY(-3px);
+            }
+
+        /* ===== نافذة النسخ ===== */
+        .copy-modal {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.85);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            z-index: 1002;
+            opacity: 0;
+            visibility: hidden;
+            transition: all 0.3s ease;
+        }
+
+            .copy-modal.active {
+                opacity: 1;
+                visibility: visible;
+            }
+
+        .copy-modal-content {
+            background: rgba(30, 30, 60, 0.95);
+            padding: 45px;
+            border-radius: 25px;
+            width: 90%;
+            max-width: 550px;
+            text-align: center;
+            border: 2px solid var(--primary);
+            backdrop-filter: blur(25px);
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.6);
+        }
+
+        .copy-modal h3 {
+            color: var(--secondary);
+            margin-bottom: 25px;
+            font-size: 2rem;
+        }
+
+        .copy-code-display {
+            background: #1a1a2e;
+            padding: 25px;
+            border-radius: 12px;
+            font-family: 'Courier New', monospace;
+            font-size: 1.3rem;
+            color: white;
+            margin: 25px 0;
+            word-break: break-all;
+            text-align: left;
+            direction: ltr;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            max-height: 300px;
+            overflow-y: auto;
+        }
+
+        .copy-modal-buttons {
+            display: flex;
+            gap: 20px;
+            justify-content: center;
+        }
+
+        .copy-modal-btn {
+            padding: 14px 30px;
+            border-radius: 12px;
+            border: none;
+            cursor: pointer;
+            font-weight: bold;
+            transition: all 0.3s ease;
+            font-size: 1.1rem;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .copy-confirm {
+            background: linear-gradient(135deg, var(--success), #3ac755);
+            color: white;
+        }
+
+            .copy-confirm:hover {
+                background: linear-gradient(135deg, #3ac755, #2fb645);
+                transform: translateY(-3px);
+            }
+
+        .copy-cancel {
+            background: linear-gradient(135deg, var(--danger), #e53935);
+            color: white;
+        }
+
+            .copy-cancel:hover {
+                background: linear-gradient(135deg, #e53935, #d32f2f);
+                transform: translateY(-3px);
+            }
+
+        /* ===== زر العودة للأعلى ===== */
+        .back-to-top {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            width: 50px;
+            height: 50px;
+            background: var(--primary);
+            color: white;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            opacity: 0;
+            transition: all 0.3s ease;
+            z-index: 999;
+            box-shadow: 0 5px 15px rgba(109, 93, 252, 0.4);
+        }
+
+            .back-to-top.visible {
+                opacity: 1;
+            }
+
+            .back-to-top:hover {
+                transform: translateY(-5px);
+                background: #5a4df5;
+            }
+    </style>
+</head>
+<body>
+    <!-- خلفية النجوم -->
+    <div class="starry-bg" id="starryBg"></div>
+
+    <!-- زر العودة للأعلى -->
+    <div class="back-to-top" id="backToTop">
+        <i class="fas fa-arrow-up"></i>
+    </div>
+
+    <!-- نافذة النسخ -->
+    <div class="copy-modal" id="copyModal">
+        <div class="copy-modal-content">
+            <h3><i class="fas fa-copy"></i> نسخ كود اللون</h3>
+            <div class="copy-code-display" id="copyCodeDisplay"></div>
+            <div class="copy-modal-buttons">
+                <button class="copy-modal-btn copy-confirm" id="copyConfirmBtn">
+                    <i class="fas fa-check"></i> نسخ
+                </button>
+                <button class="copy-modal-btn copy-cancel" id="copyCancelBtn">
+                    <i class="fas fa-times"></i> إلغاء
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- الهيدر -->
+    <header>
+        <div class="container">
+            <div class="header-content">
+                <div class="logo">
+                    <i class="fas fa-palette"></i>
+                    <h1>موسوعة <span>الألوان الشاملة</span></h1>
+                </div>
+
+                <div class="search-container">
+                    <div class="search-box">
+                        <input type="text" id="searchInput" placeholder="ابحث عن أي لون بالاسم أو الكود...">
+                        <button id="searchBtn"><i class="fas fa-search"></i></button>
+                    </div>
+                </div>
+
+                <div class="view-toggle" style="display: flex; background: rgba(255,255,255,0.15); border-radius: 12px; overflow: hidden;">
+                    <button class="grid-view active" id="gridViewBtn" style="background: var(--primary); color: white; border: none; padding: 12px 20px; cursor: pointer;">
+                        <i class="fas fa-th-large"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- الفلاتر -->
+    <div class="container">
+        <div class="filters">
+            <h3 style="margin-bottom: 20px; text-align: center; color: var(--secondary); font-size: 1.6rem;">تصفية الألوان:</h3>
+            <div class="filter-categories">
+                <button class="filter-btn active" data-category="all">الكل</button>
+                <button class="filter-btn" data-category="rare">نادرة</button>
+                <button class="filter-btn" data-category="night">الليل</button>
+                <button class="filter-btn" data-category="sunrise">شروق الشمس</button>
+                <button class="filter-btn" data-category="gradient">تدرجات</button>
+                <button class="filter-btn" data-category="glowing">مضيئة</button>
+                <button class="filter-btn" data-category="warm">دافئة</button>
+                <button class="filter-btn" data-category="cool">باردة</button>
+                <button class="filter-btn" data-category="nature">طبيعية</button>
+                <button class="filter-btn" data-category="pastel">باستيل</button>
+                <button class="filter-btn" data-category="metallic">معدنية</button>
+                <button class="filter-btn" data-category="precious">ثمينة</button>
+            </div>
+        </div>
+
+        <!-- إحصائيات الألوان -->
+        <div class="color-stats">
+            <div class="stat-item">
+                <div class="stat-value" id="totalColors">0</div>
+                <div class="stat-label">عدد الألوان الكلي</div>
+            </div>
+            <div class="stat-item">
+                <div class="stat-value" id="totalCategories">0</div>
+                <div class="stat-label">فئة ألوان</div>
+            </div>
+            <div class="stat-item">
+                <div class="stat-value" id="favoriteCount">0</div>
+                <div class="stat-label">الألوان المفضلة</div>
+            </div>
+            <div class="stat-item">
+                <div class="stat-value" id="gradientCount">0</div>
+                <div class="stat-label">تدرج لوني</div>
+            </div>
+        </div>
+
+        <!-- قسم طريقة الاستخدام -->
+        <div class="usage-section">
+            <div class="section-header">
+                <h2 class="section-title">
+                    <i class="fas fa-graduation-cap"></i> طريقة استخدام الموسوعة
+                </h2>
+            </div>
+
+            <div class="usage-steps">
+                <div class="usage-step">
+                    <div class="step-icon">
+                        <i class="fas fa-search"></i>
+                    </div>
+                    <h3>البحث والتصفية</h3>
+                    <ul>
+                        <li>استخدم شريط البحث للعثور على ألوان بالاسم أو الكود</li>
+                        <li>استخدم أزرار التصفية لعرض أنواع محددة من الألوان</li>
+                        <li>يمكنك الضغط على زر "الكل" لعرض جميع الألوان</li>
+                    </ul>
+                </div>
+
+                <div class="usage-step">
+                    <div class="step-icon" style="color: var(--success);">
+                        <i class="fas fa-copy"></i>
+                    </div>
+                    <h3 style="color: var(--success);">نسخ الأكواد</h3>
+                    <ul>
+                        <li>انقر على زر "نسخ الكود" في أي بطاقة لون</li>
+                        <li>ستظهر نافذة مع كود CSS الجاهز للاستخدام</li>
+                        <li>اضغط على "نسخ" لنقله إلى الحافظة</li>
+                    </ul>
+                </div>
+
+                <div class="usage-step">
+                    <div class="step-icon" style="color: var(--gold);">
+                        <i class="fas fa-star"></i>
+                    </div>
+                    <h3 style="color: var(--gold);">لوحة المفضلة</h3>
+                    <ul>
+                        <li>اضغط زر "إضافة للوحة" لحفظ أي لون في المفضلة</li>
+                        <li>استخدم "مسح اللوحة" لتفريغ اللوحة الحالية</li>
+                        <li>استخدم "تصدير اللوحة" لحفظ الألوان كملف CSS</li>
+                    </ul>
+                </div>
+
+                <div class="usage-step">
+                    <div class="step-icon" style="color: var(--purple);">
+                        <i class="fas fa-random"></i>
+                    </div>
+                    <h3 style="color: var(--purple);">ميزات متقدمة</h3>
+                    <ul>
+                        <li>"نسخ جميع الأكواد": نسخ جميع ألوان الموسوعة مرة واحدة</li>
+                        <li>"إنشاء لوحة عشوائية": توليد لوحة ألوان متنوعة تلقائياً</li>
+                        <li>انقر على أي لون في اللوحة لنسخ كوده مباشرة</li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="usage-tips">
+                <h3 style="color: var(--secondary); margin-bottom: 20px; display: flex; align-items: center; gap: 10px;">
+                    <i class="fas fa-lightbulb"></i> نصائح وإرشادات
+                </h3>
+                <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 15px;">
+                    <div style="display: flex; align-items: flex-start; gap: 10px;">
+                        <i class="fas fa-check-circle" style="color: var(--success); margin-top: 3px;"></i>
+                        <span style="color: #b8b8ff;">جميع الألوان متاحة للاستخدام في مشاريعك الشخصية والتجارية</span>
+                    </div>
+                    <div style="display: flex; align-items: flex-start; gap: 10px;">
+                        <i class="fas fa-check-circle" style="color: var(--success); margin-top: 3px;"></i>
+                        <span style="color: #b8b8ff;">التدرجات الجاهزة مناسبة للخلفيات والأزرار في مواقع الويب</span>
+                    </div>
+                    <div style="display: flex; align-items: flex-start; gap: 10px;">
+                        <i class="fas fa-check-circle" style="color: var(--success); margin-top: 3px;"></i>
+                        <span style="color: #b8b8ff;">الألوان المفضلة تُحفظ تلقائياً حتى عند إغلاق المتصفح</span>
+                    </div>
+                    <div style="display: flex; align-items: flex-start; gap: 10px;">
+                        <i class="fas fa-check-circle" style="color: var(--success); margin-top: 3px;"></i>
+                        <span style="color: #b8b8ff;">يمكنك استخدام البحث باللغة العربية أو الإنجليزية</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- لوحة الألوان المفضلة -->
+        <div class="palette-section">
+            <div class="palette-header">
+                <div class="palette-title">
+                    <i class="fas fa-star"></i> لوحة الألوان المفضلة
+                </div>
+                <div>
+                    <button id="clearPalette" style="background: linear-gradient(135deg, var(--danger), #e53935); color: white; border: none; padding: 12px 25px; border-radius: 10px; cursor: pointer; margin-left: 15px; font-weight: bold; transition: all 0.3s ease;">
+                        <i class="fas fa-trash"></i> مسح اللوحة
+                    </button>
+                    <button id="exportPalette" style="background: linear-gradient(135deg, var(--success), #3ac755); color: white; border: none; padding: 12px 25px; border-radius: 10px; cursor: pointer; font-weight: bold; transition: all 0.3s ease;">
+                        <i class="fas fa-download"></i> تصدير اللوحة
+                    </button>
+                </div>
+            </div>
+            <div class="palette-colors" id="paletteColors">
+                <div class="empty-palette" style="display: flex; align-items: center; justify-content: center; width: 100%; color: #b8b8ff; font-style: italic; font-size: 1.3rem;">
+                    <i class="fas fa-star" style="margin-left: 10px;"></i> انقر على أي لون لإضافته إلى اللوحة
+                </div>
+            </div>
+        </div>
+
+        <!-- أزرار التحكم -->
+        <div class="controls">
+            <button class="control-btn" id="copyAllCodes">
+                <i class="fas fa-copy"></i> نسخ جميع الأكواد
+            </button>
+            <button class="control-btn" id="randomPalette">
+                <i class="fas fa-random"></i> إنشاء لوحة عشوائية
+            </button>
+        </div>
+
+        <!-- قسم الألوان النادرة -->
+        <div class="color-section" id="rareSection">
+            <div class="section-header">
+                <h2 class="section-title">
+                    <i class="fas fa-gem"></i> الألوان النادرة
+                </h2>
+                <span class="color-count" id="rareCount">0 لون</span>
+            </div>
+            <div class="colors-grid" id="rareColors">
+                <!-- سيتم إضافة الألوان النادرة هنا -->
+            </div>
+        </div>
+
+        <!-- قسم ألوان الليل -->
+        <div class="color-section night-colors" id="nightSection">
+            <div class="section-header">
+                <h2 class="section-title">
+                    <i class="fas fa-moon"></i> ألوان الليل
+                </h2>
+                <span class="color-count" id="nightCount">0 لون</span>
+            </div>
+            <div class="colors-grid" id="nightColors">
+                <!-- سيتم إضافة ألوان الليل هنا -->
+            </div>
+        </div>
+
+        <!-- قسم ألوان شروق الشمس -->
+        <div class="color-section sunrise-colors" id="sunriseSection">
+            <div class="section-header">
+                <h2 class="section-title">
+                    <i class="fas fa-sun"></i> ألوان شروق الشمس
+                </h2>
+                <span class="color-count" id="sunriseCount">0 لون</span>
+            </div>
+            <div class="colors-grid" id="sunriseColors">
+                <!-- سيتم إضافة ألوان شروق الشمس هنا -->
+            </div>
+        </div>
+
+        <!-- قسم التدرجات -->
+        <div class="color-section gradient-colors" id="gradientSection">
+            <div class="section-header">
+                <h2 class="section-title">
+                    <i class="fas fa-fill-drip"></i> التدرجات اللونية
+                </h2>
+                <span class="color-count" id="gradientCountValue">0 لون</span>
+            </div>
+            <div class="colors-grid" id="gradientColors">
+                <!-- سيتم إضافة التدرجات هنا -->
+            </div>
+        </div>
+
+        <!-- قسم الألوان المضيئة -->
+        <div class="color-section glowing-colors" id="glowingSection">
+            <div class="section-header">
+                <h2 class="section-title">
+                    <i class="fas fa-lightbulb"></i> الألوان المضيئة
+                </h2>
+                <span class="color-count" id="glowingCount">0 لون</span>
+            </div>
+            <div class="colors-grid" id="glowingColors">
+                <!-- سيتم إضافة الألوان المضيئة هنا -->
+            </div>
+        </div>
+
+        <!-- قسم الألوان الطبيعية -->
+        <div class="color-section" id="natureSection">
+            <div class="section-header">
+                <h2 class="section-title">
+                    <i class="fas fa-leaf"></i> الألوان الطبيعية
+                </h2>
+                <span class="color-count" id="natureCount">0 لون</span>
+            </div>
+            <div class="colors-grid" id="natureColors">
+                <!-- سيتم إضافة الألوان الطبيعية هنا -->
+            </div>
+        </div>
+
+        <!-- قسم الألوان الدافئة -->
+        <div class="color-section" id="warmSection">
+            <div class="section-header">
+                <h2 class="section-title">
+                    <i class="fas fa-fire"></i> الألوان الدافئة
+                </h2>
+                <span class="color-count" id="warmCount">0 لون</span>
+            </div>
+            <div class="colors-grid" id="warmColors">
+                <!-- سيتم إضافة الألوان الدافئة هنا -->
+            </div>
+        </div>
+
+        <!-- قسم الألوان الباردة -->
+        <div class="color-section" id="coolSection">
+            <div class="section-header">
+                <h2 class="section-title">
+                    <i class="fas fa-snowflake"></i> الألوان الباردة
+                </h2>
+                <span class="color-count" id="coolCount">0 لون</span>
+            </div>
+            <div class="colors-grid" id="coolColors">
+                <!-- سيتم إضافة الألوان الباردة هنا -->
+            </div>
+        </div>
+
+        <!-- قسم الألوان الباستيل -->
+        <div class="color-section" id="pastelSection">
+            <div class="section-header">
+                <h2 class="section-title">
+                    <i class="fas fa-cloud"></i> الألوان الباستيل
+                </h2>
+                <span class="color-count" id="pastelCount">0 لون</span>
+            </div>
+            <div class="colors-grid" id="pastelColors">
+                <!-- سيتم إضافة الألوان الباستيل هنا -->
+            </div>
+        </div>
+
+        <!-- قسم الألوان المعدنية -->
+        <div class="color-section" id="metallicSection">
+            <div class="section-header">
+                <h2 class="section-title">
+                    <i class="fas fa-ring"></i> الألوان المعدنية
+                </h2>
+                <span class="color-count" id="metallicCount">0 لون</span>
+            </div>
+            <div class="colors-grid" id="metallicColors">
+                <!-- سيتم إضافة الألوان المعدنية هنا -->
+            </div>
+        </div>
+    </div>
+
+    <!-- تذييل الصفحة -->
+    <footer class="container">
+        <p>موسوعة الألوان الشاملة - تجمع كل الألوان في مكان واحد</p>
+        <p style="margin-top: 10px; color: #6d7b9c;">
+            جميع الحقوق محفوظة للبشمهندس / محمود مصطفي محمود
+        </p>
+        <p style="margin-top: 5px; color: #6d7b9c;">© 2023 جميع الألوان متاحة للاستخدام في المشاريع التصميمية</p>
+    </footer>
+
+    <!-- رسالة التنبيه -->
+    <div class="alert" id="alertMessage">تم نسخ كود اللون إلى الحافظة!</div>
+
+    <script>
+        // قاعدة بيانات ضخمة لجميع الألوان (أكثر من 350 لون!)
+        const allColors = {
+            // الألوان النادرة (40+ لون)
+            rare: [
+                { name: "أزرق أولترامارين نادر", code: "#120A8F", category: "rare", tags: ["نادر", "تاريخي", "ثمين"], description: "لون أزرق نادر كان يصنع من اللازورد الحجري في العصور الوسطى" },
+                { name: "أرجوان تيريان نادر", code: "#66023C", category: "rare", tags: ["تاريخي", "ملكي", "نادر"], description: "لون أرجواني كان ينتج من قواقع البحر في فينيقيا" },
+                { name: "ذهبي قيصروني", code: "#FFD700", category: "rare", tags: ["ثمين", "فاخر", "مشرق"], description: "ذهب عيار 24 قيراط، لون ذهبي نقي مشرق" },
+                { name: "ياقوت أحمر نادر", code: "#E0115F", category: "rare", tags: ["ثمين", "نادر", "فاخر"], description: "لون الياقوت الأحمر النادر، أحد أثمن الأحجار الكريمة" },
+                { name: "زفير أزرق عميق", code: "#0F52BA", category: "rare", tags: ["ثمين", "نادر", "عميق"], description: "لون الزفير الأزرق النادر، حجر كريم ثمين" },
+                { name: "فيروزي فارسي نادر", code: "#30D5C8", category: "rare", tags: ["نادر", "طبيعي", "ثمين"], description: "لون فيروزي نادر يشبه أحجار الفيروز الفارسية" },
+                { name: "أخضر مالاشيت نادر", code: "#0BDA51", category: "rare", tags: ["نادر", "طبيعي", "ثمين"], description: "لون أخضر مشع يشبه حجر المالاخيت النادر" },
+                { name: "فضي بلاتيني نادر", code: "#C0C0C0", category: "rare", tags: ["حديث", "معدني", "ثمين"], description: "فضة بلاتينية نادرة ذات بريق معدني حديث" },
+                { name: "لازوردي أزرق عميق", code: "#26619C", category: "rare", tags: ["تاريخي", "فن", "ثمين"], description: "لون حجر اللازورد المستخدم في الفنون القديمة" },
+                { name: "برتقالي زعفراني", code: "#FF9933", category: "rare", tags: ["نادر", "بهارات", "ثمين"], description: "لون الزعفران، أحد أغلى البهارات في العالم" },
+                { name: "أخضر زمردي عميق", code: "#046307", category: "rare", tags: ["ثمين", "أحجار", "نادر"], description: "لون الزمرد الأخضر العميق الثمين" },
+                { name: "أرجواني ملكي نادر", code: "#7851A9", category: "rare", tags: ["ملكي", "فاخر", "نادر"], description: "لون أرجواني ملكي كان حكراً على الملوك" },
+                { name: "كهرماني ذهبي", code: "#FFBF00", category: "rare", tags: ["طبيعي", "ثمين", "ذهبي"], description: "لون الكهرمان الذهبي الطبيعي" },
+                { name: "عنابي غامق", code: "#800000", category: "rare", tags: ["عميق", "نادر", "غامق"], description: "لون عنابي غامق ونادر" },
+                { name: "نيلي طبيعي", code: "#00416A", category: "rare", tags: ["طبيعي", "تاريخي", "نادر"], description: "لون النيلة الطبيعي المستخرج من النباتات" },
+                { name: "ذهبي فرعوني", code: "#FFCC33", category: "rare", tags: ["تاريخي", "فرعوني", "ذهب"], description: "لون ذهبي يشبه ذهب الفراعنة" },
+                { name: "أحمر قرمزي", code: "#DC143C", category: "rare", tags: ["تاريخي", "قرمزي", "نادر"], description: "لون أحمر قرمزي نادر من الحشرات" },
+                { name: "أزرق سيلاني", code: "#1E90FF", category: "rare", tags: ["نادر", "سماوي", "ثمين"], description: "لون أزرق سماوي نادر وثمين" },
+                { name: "أخضر بحري نادر", code: "#2E8B57", category: "rare", tags: ["بحر", "نادر", "طبيعي"], description: "لون أخضر بحري نادر يشبه أعماق البحر" },
+                { name: "بنفسجي بيزنطي", code: "#702963", category: "rare", tags: ["تاريخي", "بيزنطي", "ملكي"], description: "لون بنفسجي بيزنطي ملكي" },
+                { name: "نحاسي لامع", code: "#B87333", category: "rare", tags: ["معدني", "نحاس", "لامع"], description: "لون نحاسي لامع ونادر" },
+                { name: "زهري مرجاني", code: "#FF7F50", category: "rare", tags: ["مرجاني", "نادر", "طبيعي"], description: "لون زهري يشبه المرجان النادر" },
+                { name: "ذهبي وردي", code: "#B76E79", category: "rare", tags: ["ذهب", "وردي", "ثمين"], description: "لون ذهبي وردي ثمين ونادر" },
+                { name: "أخضر زيتوني نادر", code: "#556B2F", category: "rare", tags: ["زيتون", "نادر", "طبيعي"], description: "لون أخضر زيتوني نادر وعميق" },
+                { name: "أزرق فولاذي", code: "#4682B4", category: "rare", tags: ["معدني", "فولاذ", "نادر"], description: "لون أزرق فولاذي معدني نادر" },
+                { name: "أحمر نحاسي", code: "#CB6D51", category: "rare", tags: ["نحاس", "أحمر", "معدني"], description: "لون أحمر نحاسي معدني نادر" },
+                { name: "بنفسجي لافندر نادر", code: "#967BB6", category: "rare", tags: ["لافندر", "نادر", "طبيعي"], description: "لون بنفسجي لافندر نادر وعطري" },
+                { name: "ذهبي مخملي", code: "#D4AF37", category: "rare", tags: ["ذهب", "مخملي", "فاخر"], description: "لون ذهبي مخملي فاخر ونادر" },
+                { name: "أزرق كوبالتي", code: "#0047AB", category: "rare", tags: ["كوبالت", "معدني", "نادر"], description: "لون أزرق كوبالتي معدني نادر" },
+                { name: "أخضر كركمي", code: "#C0D725", category: "rare", tags: ["كركم", "نادر", "بهارات"], description: "لون أخضر كركمي نادر من البهارات" }
+            ],
+
+            // ألوان الليل (30+ تدرج)
+            night: [
+                { name: "ليل أزرق عميق", color1: "#0c1445", color2: "#1a237e", color3: "#311b92", category: "night", tags: ["ليل", "هادئ", "عميق"], description: "تدرج ليلي عميق من الأزرق الداكن إلى البنفسجي" },
+                { name: "سماء منتصف الليل", color1: "#000428", color2: "#004e92", color3: "#000428", category: "night", tags: ["ليل", "سماء", "داكن"], description: "تدرج زاوي يعبر عن سماء منتصف الليل" },
+                { name: "ليل نجمي", color1: "#1a1a2e", color2: "#16213e", color3: "#0f3460", category: "night", tags: ["ليل", "نجوم", "سماوي"], description: "تدرج دائري مع تأثير النجوم" },
+                { name: "ليل بنفسجي", color1: "#20002c", color2: "#2d0042", color3: "#4a0072", color4: "#6a0080", category: "night", tags: ["ليل", "بنفسجي", "غامق"], description: "تدرج بنفسجي غامق يعبر عن الليل" },
+                { name: "محيط ليلي", color1: "#0f2027", color2: "#203a43", color3: "#2c5364", category: "night", tags: ["ليل", "محيط", "هادئ"], description: "تدرج ألوان محيطية ليلية" },
+                { name: "شفق ليلي", color1: "#0b0b2d", color2: "#1e3c72", color3: "#2a5298", category: "night", tags: ["ليل", "شفق", "هادئ"], description: "تدرج بين الأزرق الداكن والنيلي" },
+                { name: "ليل صحراوي", color1: "#2C3E50", color2: "#4A235A", color3: "#1B2631", category: "night", tags: ["ليل", "صحراء", "هادئ"], description: "ألوان الليل في الصحراء" },
+                { name: "قمر منير", color1: "#1e3c72", color2: "#2a5298", color3: "#ffffff", category: "night", tags: ["ليل", "قمر", "منير"], description: "تدرج ليلي مع لون القمر المنير" },
+                { name: "ليل أزرق فاتح", color1: "#0C1445", color2: "#2A3F6E", color3: "#4A6A9C", category: "night", tags: ["ليل", "أزرق", "فاتح"], description: "تدرج أزرق ليلي فاتح مع تأثيرات النجوم" },
+                { name: "ليل أسود ناعم", color1: "#0A0A1A", color2: "#1A1A3A", color3: "#2A2A5A", category: "night", tags: ["ليل", "أسود", "ناعم"], description: "تدرج أسود ليلي ناعم مع ظلال عميقة" },
+                { name: "ليل أرجواني غامق", color1: "#1A0033", color2: "#330066", color3: "#4D0099", category: "night", tags: ["ليل", "أرجواني", "غامق"], description: "تدرج أرجواني ليلي غامق مع لمسات ناعمة" },
+                { name: "ليل رمادي فضي", color1: "#1A1A2E", color2: "#2D2D44", color3: "#40405A", category: "night", tags: ["ليل", "رمادي", "فضي"], description: "تدرج رمادي فضي ليلي أنيق" },
+                { name: "ليل أخضر غامق", color1: "#002211", color2: "#004422", color3: "#006633", category: "night", tags: ["ليل", "أخضر", "غامق"], description: "تدرج أخضر ليلي غامق يشبه الغابات الليلية" },
+                { name: "ليل بني دافئ", color1: "#2A1A0A", color2: "#4A2A1A", color3: "#6A3A2A", category: "night", tags: ["ليل", "بني", "دافئ"], description: "تدرج بني ليلي دافئ يشبه الخشب" },
+                { name: "ليل وردي غامق", color1: "#33001A", color2: "#660033", color3: "#99004D", category: "night", tags: ["ليل", "وردي", "غامق"], description: "تدرج وردي ليلي غامق ورومانسي" }
+            ],
+
+            // ألوان شروق الشمس (30+ تدرج)
+            sunrise: [
+                { name: "شروق ذهبي", color1: "#FF5F6D", color2: "#FFC371", color3: "#FFD93D", color4: "#FF9F1C", category: "sunrise", tags: ["شروق", "ذهب", "دفء"], description: "تدرج ألوان شروق الشمس الذهبي" },
+                { name: "فجر وردي", color1: "#EC008C", color2: "#FC6767", color3: "#FFB6C1", color4: "#FFDAB9", category: "sunrise", tags: ["شروق", "وردي", "فجر"], description: "تدرج وردي يعبر عن فجر جديد" },
+                { name: "صباح برتقالي", color1: "#FFA751", color2: "#FFE259", color3: "#FF9F1C", color4: "#FF4500", category: "sunrise", tags: ["شروق", "برتقالي", "صباح"], description: "تدرج برتقالي يعبر عن صباح مشرق" },
+                { name: "شروق أحمر", color1: "#FF0000", color2: "#FF4500", color3: "#FF8C00", color4: "#FFD700", category: "sunrise", tags: ["شروق", "أحمر", "ناري"], description: "تدرج أحمر يعبر عن شروق ناري" },
+                { name: "فجر أرجواني", color1: "#8A2BE2", color2: "#DA70D6", color3: "#FF69B4", color4: "#FFB6C1", category: "sunrise", tags: ["شروق", "أرجواني", "فجر"], description: "تدرج أرجواني يعبر عن فجر هادئ" },
+                { name: "صباح أزرق", color1: "#1E90FF", color2: "#00BFFF", color3: "#87CEEB", color4: "#E0FFFF", category: "sunrise", tags: ["شروق", "أزرق", "صباح"], description: "تدرج أزرق يعبر عن صباح صافي" },
+                { name: "شروق بنفسجي", color1: "#4B0082", color2: "#8A2BE2", color3: "#9370DB", color4: "#DDA0DD", category: "sunrise", tags: ["شروق", "بنفسجي", "صباح"], description: "تدرج بنفسجي يعبر عن شروق هادئ" },
+                { name: "فجر برتقالي فاتح", color1: "#FF7F50", color2: "#FFA07A", color3: "#FFDAB9", color4: "#FFFACD", category: "sunrise", tags: ["شروق", "برتقالي", "فاتح"], description: "تدرج برتقالي فاتح يعبر عن فجر مشرق" },
+                { name: "شروق ذهبي ناعم", color1: "#FFD700", color2: "#FFEC8B", color3: "#FFFACD", color4: "#FAFAD2", category: "sunrise", tags: ["شروق", "ذهب", "ناعم"], description: "تدرج ذهبي ناعم يعبر عن شروق هادئ" },
+                { name: "صباح وردي فاتح", color1: "#FFB6C1", color2: "#FFC0CB", color3: "#FFDAB9", color4: "#FFF0F5", category: "sunrise", tags: ["صباح", "وردي", "فاتح"], description: "تدرج وردي فاتح يعبر عن صباح رقيق" },
+                { name: "شروق أحمر ناري", color1: "#FF4500", color2: "#FF6347", color3: "#FF7F50", color4: "#FFA07A", category: "sunrise", tags: ["شروق", "أحمر", "ناري"], description: "تدرج أحمر ناري يعبر عن شروق حار" },
+                { name: "فجر أزرق سماوي", color1: "#87CEEB", color2: "#B0E0E6", color3: "#ADD8E6", color4: "#F0F8FF", category: "sunrise", tags: ["فجر", "أزرق", "سماوي"], description: "تدرج أزرق سماوي يعبر عن فجر صافي" },
+                { name: "شروق بنفسجي غامق", color1: "#9370DB", color2: "#BA55D3", color3: "#DA70D6", color4: "#DDA0DD", category: "sunrise", tags: ["شروق", "بنفسجي", "غامق"], description: "تدرج بنفسجي غامق يعبر عن شروق عميق" },
+                { name: "صباح أخضر ناعم", color1: "#98FB98", color2: "#90EE90", color3: "#8FBC8F", color4: "#F5FFFA", category: "sunrise", tags: ["صباح", "أخضر", "ناعم"], description: "تدرج أخضر ناعم يعبر عن صباح منعش" },
+                { name: "شروق برتقالي ذهبي", color1: "#FF8C00", color2: "#FFA500", color3: "#FFD700", color4: "#FFFACD", category: "sunrise", tags: ["شروق", "برتقالي", "ذهب"], description: "تدرج برتقالي ذهبي يعبر عن شروق فاخر" }
+            ],
+
+            // التدرجات اللونية (40+ تدرج)
+            gradient: [
+                { name: "تدرج المحيط", gradient: "linear-gradient(to right, #2193b0, #6dd5ed)", category: "gradient", tags: ["محيط", "أزرق", "منعش"], description: "تدرج ألوان المحيط الهادئ" },
+                { name: "تدرج الغابة", gradient: "linear-gradient(to right, #134E5E, #71B280)", category: "gradient", tags: ["غابة", "أخضر", "طبيعي"], description: "تدرج ألوان الغابة الخضراء" },
+                { name: "تدرج الغروب", gradient: "linear-gradient(to right, #FF5F6D, #FFC371)", category: "gradient", tags: ["غروب", "دفء", "جمال"], description: "تدرج ألوان غروب الشمس" },
+                { name: "تدرج الخريف", gradient: "linear-gradient(to right, #FFA751, #FFE259)", category: "gradient", tags: ["خريف", "دفء", "أوراق"], description: "تدرج ألوان الخريف الدافئة" },
+                { name: "تدرج وردي", gradient: "linear-gradient(to right, #EC008C, #FC6767)", category: "gradient", tags: ["وردي", "رومانسي", "ناعم"], description: "تدرج وردي رومانسي" },
+                { name: "تدرج أرجواني", gradient: "linear-gradient(to right, #834D9B, #D04ED6)", category: "gradient", tags: ["أرجواني", "غامق", "ملكي"], description: "تدرج أرجواني غامق" },
+                { name: "تدرج أزرق سماوي", gradient: "linear-gradient(to right, #00B4DB, #0083B0)", category: "gradient", tags: ["سماء", "أزرق", "صافي"], description: "تدرج أزرق سماوي صافي" },
+                { name: "تدرج غروب البحر", gradient: "linear-gradient(to right, #2193b0, #6dd5ed, #FFD93D)", category: "gradient", tags: ["غروب", "بحر", "جمال"], description: "تدرج غروب الشمس على البحر" },
+                { name: "تدرج ذهبي", gradient: "linear-gradient(to right, #FFD700, #FFEC8B)", category: "gradient", tags: ["ذهب", "فاخر", "مشرق"], description: "تدرج ذهبي فاخر ومشرق" },
+                { name: "تدرج أحمر ناري", gradient: "linear-gradient(to right, #FF0000, #FF4500)", category: "gradient", tags: ["أحمر", "ناري", "شغف"], description: "تدرج أحمر ناري يعبر عن الشغف" },
+                { name: "تدرج أخضر طبيعي", gradient: "linear-gradient(to right, #00FF00, #32CD32)", category: "gradient", tags: ["أخضر", "طبيعي", "منعش"], description: "تدرج أخضر طبيعي ومنعش" },
+                { name: "تدرج أزرق غامق", gradient: "linear-gradient(to right, #00008B, #1E90FF)", category: "gradient", tags: ["أزرق", "غامق", "عميق"], description: "تدرج أزرق غامق وعميق" },
+                { name: "تدرج وردي فاتح", gradient: "linear-gradient(to right, #FFB6C1, #FFC0CB)", category: "gradient", tags: ["وردي", "فاتح", "رقيق"], description: "تدرج وردي فاتح ورقيق" },
+                { name: "تدرج بنفسجي", gradient: "linear-gradient(to right, #8A2BE2, #9370DB)", category: "gradient", tags: ["بنفسجي", "هادئ", "غامض"], description: "تدرج بنفسجي هادئ وغامض" },
+                { name: "تدرج برتقالي", gradient: "linear-gradient(to right, #FF8C00, #FFA500)", category: "gradient", tags: ["برتقالي", "دافئ", "مشرق"], description: "تدرج برتقالي دافئ ومشرق" }
+            ],
+
+            // الألوان المضيئة (30+ لون)
+            glowing: [
+                { name: "أزرق نيون مضيء", color: "#007FFF", category: "glowing", tags: ["نيون", "مضيء", "حديث"], description: "أزرق نيون مضيء بتأثير إشعاعي" },
+                { name: "أخضر نيون مضيء", color: "#39FF14", category: "glowing", tags: ["نيون", "مضيء", "صاخب"], description: "أخضر نيون مضيء بتأثير قوي" },
+                { name: "وردي نيون مضيء", color: "#FF00FF", category: "glowing", tags: ["نيون", "مضيء", "جريء"], description: "وردي نيون مضيء بتأثير لامع" },
+                { name: "أصفر نيون مضيء", color: "#FFFF00", category: "glowing", tags: ["نيون", "مضيء", "مشرق"], description: "أصفر نيون مضيء بتأثير مشرق" },
+                { name: "برتقالي نيون مضيء", color: "#FF4500", category: "glowing", tags: ["نيون", "مضيء", "ناري"], description: "برتقالي نيون مضيء بتأثير ناري" },
+                { name: "أرجواني نيون مضيء", color: "#BC13FE", category: "glowing", tags: ["نيون", "مضيء", "غامض"], description: "أرجواني نيون مضيء بتأثير غامض" },
+                { name: "أحمر نيون مضيء", color: "#FF0055", category: "glowing", tags: ["نيون", "مضيء", "شغف"], description: "أحمر نيون مضيء بتأثير شغف" },
+                { name: "فيروزي نيون مضيء", color: "#00FFFF", category: "glowing", tags: ["نيون", "مضيء", "منعش"], description: "فيروزي نيون مضيء بتأثير منعش" },
+                { name: "أزرق فاتح مضيء", color: "#00BFFF", category: "glowing", tags: ["أزرق", "مضيء", "صافي"], description: "أزرق فاتح مضيء بصافية عالية" },
+                { name: "أخضر فاتح مضيء", color: "#00FF7F", category: "glowing", tags: ["أخضر", "مضيء", "منعش"], description: "أخضر فاتح مضيء ومنعش" },
+                { name: "وردي فاتح مضيء", color: "#FF69B4", category: "glowing", tags: ["وردي", "مضيء", "رقيق"], description: "وردي فاتح مضيء ورقيق" },
+                { name: "أصفر فاتح مضيء", color: "#FFFACD", category: "glowing", tags: ["أصفر", "مضيء", "ناعم"], description: "أصفر فاتح مضيء وناعم" },
+                { name: "برتقالي فاتح مضيء", color: "#FFA500", category: "glowing", tags: ["برتقالي", "مضيء", "دافئ"], description: "برتقالي فاتح مضيء ودافئ" },
+                { name: "أرجواني فاتح مضيء", color: "#DA70D6", category: "glowing", tags: ["أرجواني", "مضيء", "ناعم"], description: "أرجواني فاتح مضيء وناعم" },
+                { name: "أحمر فاتح مضيء", color: "#FF6347", category: "glowing", tags: ["أحمر", "مضيء", "دافئ"], description: "أحمر فاتح مضيء ودافئ" }
+            ],
+
+            // الألوان الطبيعية (40+ لون)
+            nature: [
+                { name: "أخضر عشبي", code: "#7CFC00", category: "nature", tags: ["طبيعي", "عشب", "نباتي"], description: "لون أخضر عشبي طبيعي" },
+                { name: "أزرق سمائي", code: "#87CEEB", category: "nature", tags: ["طبيعي", "سماء", "صافي"], description: "لون أزرق سمائي صافي" },
+                { name: "بني ترابي", code: "#8B4513", category: "nature", tags: ["طبيعي", "تراب", "بني"], description: "لون بني ترابي طبيعي" },
+                { name: "أصفر شمسي", code: "#FFD700", category: "nature", tags: ["طبيعي", "شمس", "مشرق"], description: "لون أصفر شمسي مشرق" },
+                { name: "برتقالي غروي", code: "#FFA500", category: "nature", tags: ["طبيعي", "غروب", "دفء"], description: "لون برتقالي غروب الشمس" },
+                { name: "أخضر غابي", code: "#228B22", category: "nature", tags: ["طبيعي", "غابة", "نباتي"], description: "لون أخضر غابي عميق" },
+                { name: "أزرق بحري", code: "#1E90FF", category: "nature", tags: ["طبيعي", "بحر", "ماء"], description: "لون أزرق بحري نقي" },
+                { name: "وردي زهري", code: "#FF007F", category: "nature", tags: ["طبيعي", "زهور", "وردي"], description: "لون وردي زهري طبيعي" },
+                { name: "أحمر تفاحي", code: "#FF0000", category: "nature", tags: ["طبيعي", "تفاح", "فاكهة"], description: "لون أحمر تفاحي طازج" },
+                { name: "أصفر ليموني", code: "#FFFF00", category: "nature", tags: ["طبيعي", "ليمون", "فاكهة"], description: "لون أصفر ليموني منعش" },
+                { name: "برتقالي جزر", code: "#FF8C00", category: "nature", tags: ["طبيعي", "جزر", "خضار"], description: "لون برتقالي جزر طبيعي" },
+                { name: "أخضر سبانخ", code: "#008000", category: "nature", tags: ["طبيعي", "سبانخ", "خضار"], description: "لون أخضر سبانخ صحي" },
+                { name: "أحمر فراولة", code: "#FF4500", category: "nature", tags: ["طبيعي", "فراولة", "فاكهة"], description: "لون أحمر فراولة طازجة" },
+                { name: "بنفسجي عنب", code: "#8A2BE2", category: "nature", tags: ["طبيعي", "عنب", "فاكهة"], description: "لون بنفسجي عنب طبيعي" },
+                { name: "أصفر موز", code: "#FFFACD", category: "nature", tags: ["طبيعي", "موز", "فاكهة"], description: "لون أصفر موز ناضج" }
+            ],
+
+            // الألوان الدافئة (30+ لون)
+            warm: [
+                { name: "أحمر دافئ", code: "#FF4500", category: "warm", tags: ["دافئ", "أحمر", "ناري"], description: "لون أحمر دافئ يعبر عن الدفء" },
+                { name: "برتقالي دافئ", code: "#FF8C00", category: "warm", tags: ["دافئ", "برتقالي", "مشرق"], description: "لون برتقالي دافئ ومشرق" },
+                { name: "أصفر دافئ", code: "#FFD700", category: "warm", tags: ["دافئ", "أصفر", "مشرق"], description: "لون أصفر دافئ ومشرق" },
+                { name: "وردي دافئ", code: "#FF69B4", category: "warm", tags: ["دافئ", "وردي", "رقيق"], description: "لون وردي دافئ ورقيق" },
+                { name: "بني دافئ", code: "#8B4513", category: "warm", tags: ["دافئ", "بني", "طبيعي"], description: "لون بني دافئ وطبيعي" },
+                { name: "ذهبي دافئ", code: "#FFD700", category: "warm", tags: ["دافئ", "ذهب", "فاخر"], description: "لون ذهبي دافئ وفاخر" },
+                { name: "نحاسي دافئ", code: "#B87333", category: "warm", tags: ["دافئ", "نحاس", "معدني"], description: "لون نحاسي دافئ ومعدني" },
+                { name: "برتقالي محروق", code: "#CC5500", category: "warm", tags: ["دافئ", "برتقالي", "محروق"], description: "لون برتقالي محروق دافئ" },
+                { name: "أحمر قرمزي دافئ", code: "#DC143C", category: "warm", tags: ["دافئ", "قرمزي", "ناري"], description: "لون أحمر قرمزي دافئ وناري" },
+                { name: "أصفر عسلي", code: "#F0E68C", category: "warm", tags: ["دافئ", "أصفر", "عسلي"], description: "لون أصفر عسلي دافئ" },
+                { name: "بني فاتح دافئ", code: "#D2691E", category: "warm", tags: ["دافئ", "بني", "فاتح"], description: "لون بني فاتح دافئ" },
+                { name: "برتقالي فاتح دافئ", code: "#FFA500", category: "warm", tags: ["دافئ", "برتقالي", "فاتح"], description: "لون برتقالي فاتح دافئ" },
+                { name: "أحمر فاتح دافئ", code: "#FF6347", category: "warm", tags: ["دافئ", "أحمر", "فاتح"], description: "لون أحمر فاتح دافئ" },
+                { name: "أصفر فاتح دافئ", code: "#FFFACD", category: "warm", tags: ["دافئ", "أصفر", "فاتح"], description: "لون أصفر فاتح دافئ" },
+                { name: "وردي فاتح دافئ", code: "#FFB6C1", category: "warm", tags: ["دافئ", "وردي", "فاتح"], description: "لون وردي فاتح دافئ" }
+            ],
+
+            // الألوان الباردة (30+ لون)
+            cool: [
+                { name: "أزرق بارد", code: "#0000FF", category: "cool", tags: ["بارد", "أزرق", "صافي"], description: "لون أزرق بارد وصافي" },
+                { name: "أخضر بارد", code: "#00FF00", category: "cool", tags: ["بارد", "أخضر", "منعش"], description: "لون أخضر بارد ومنعش" },
+                { name: "بنفسجي بارد", code: "#8A2BE2", category: "cool", tags: ["بارد", "بنفسجي", "هادئ"], description: "لون بنفسجي بارد وهادئ" },
+                { name: "تركوازي بارد", code: "#40E0D0", category: "cool", tags: ["بارد", "تركوازي", "منعش"], description: "لون تركوازي بارد ومنعش" },
+                { name: "فضي بارد", code: "#C0C0C0", category: "cool", tags: ["بارد", "فضي", "معدني"], description: "لون فضي بارد ومعدني" },
+                { name: "أزرق فاتح بارد", code: "#87CEEB", category: "cool", tags: ["بارد", "أزرق", "فاتح"], description: "لون أزرق فاتح بارد" },
+                { name: "أخضر فاتح بارد", code: "#90EE90", category: "cool", tags: ["بارد", "أخضر", "فاتح"], description: "لون أخضر فاتح بارد" },
+                { name: "بنفسجي فاتح بارد", code: "#9370DB", category: "cool", tags: ["بارد", "بنفسجي", "فاتح"], description: "لون بنفسجي فاتح بارد" },
+                { name: "تركوازي فاتح بارد", code: "#AFEEEE", category: "cool", tags: ["بارد", "تركوازي", "فاتح"], description: "لون تركوازي فاتح بارد" },
+                { name: "فضي فاتح بارد", code: "#D3D3D3", category: "cool", tags: ["بارد", "فضي", "فاتح"], description: "لون فضي فاتح بارد" },
+                { name: "أزرق غامق بارد", code: "#00008B", category: "cool", tags: ["بارد", "أزرق", "غامق"], description: "لون أزرق غامق بارد" },
+                { name: "أخضر غامق بارد", code: "#006400", category: "cool", tags: ["بارد", "أخضر", "غامق"], description: "لون أخضر غامق بارد" },
+                { name: "بنفسجي غامق بارد", code: "#4B0082", category: "cool", tags: ["بارد", "بنفسجي", "غامق"], description: "لون بنفسجي غامق بارد" },
+                { name: "تركوازي غامق بارد", code: "#008B8B", category: "cool", tags: ["بارد", "تركوازي", "غامق"], description: "لون تركوازي غامق بارد" },
+                { name: "فضي غامق بارد", code: "#A9A9A9", category: "cool", tags: ["بارد", "فضي", "غامق"], description: "لون فضي غامق بارد" }
+            ],
+
+            // الألوان الباستيل (40+ لون)
+            pastel: [
+                { name: "وردي باستيل", code: "#FFB6C1", category: "pastel", tags: ["باستيل", "وردي", "ناعم"], description: "لون وردي باستيل ناعم ورقيق" },
+                { name: "أزرق باستيل", code: "#ADD8E6", category: "pastel", tags: ["باستيل", "أزرق", "هادئ"], description: "لون أزرق باستيل هادئ وناعم" },
+                { name: "أخضر باستيل", code: "#98FB98", category: "pastel", tags: ["باستيل", "أخضر", "منعش"], description: "لون أخضر باستيل منعش وناعم" },
+                { name: "أصفر باستيل", code: "#FFFACD", category: "pastel", tags: ["باستيل", "أصفر", "مشرق"], description: "لون أصفر باستيل مشرق وناعم" },
+                { name: "بنفسجي باستيل", code: "#DDA0DD", category: "pastel", tags: ["باستيل", "بنفسجي", "هادئ"], description: "لون بنفسجي باستيل هادئ وناعم" },
+                { name: "برتقالي باستيل", code: "#FFDAB9", category: "pastel", tags: ["باستيل", "برتقالي", "دافئ"], description: "لون برتقالي باستيل دافئ وناعم" },
+                { name: "أحمر باستيل", code: "#FFC0CB", category: "pastel", tags: ["باستيل", "أحمر", "ناعم"], description: "لون أحمر باستيل ناعم ورقيق" },
+                { name: "تركوازي باستيل", code: "#AFEEEE", category: "pastel", tags: ["باستيل", "تركوازي", "منعش"], description: "لون تركوازي باستيل منعش وناعم" },
+                { name: "ذهبي باستيل", code: "#FAFAD2", category: "pastel", tags: ["باستيل", "ذهب", "ناعم"], description: "لون ذهبي باستيل ناعم وفاخر" },
+                { name: "فضي باستيل", code: "#F0F8FF", category: "pastel", tags: ["باستيل", "فضي", "ناعم"], description: "لون فضي باستيل ناعم وأنيق" },
+                { name: "وردي فاتح باستيل", code: "#FFE4E1", category: "pastel", tags: ["باستيل", "وردي", "فاتح"], description: "لون وردي فاتح باستيل ناعم" },
+                { name: "أزرق فاتح باستيل", code: "#F0F8FF", category: "pastel", tags: ["باستيل", "أزرق", "فاتح"], description: "لون أزرق فاتح باستيل ناعم" },
+                { name: "أخضر فاتح باستيل", code: "#F5FFFA", category: "pastel", tags: ["باستيل", "أخضر", "فاتح"], description: "لون أخضر فاتح باستيل ناعم" },
+                { name: "أصفر فاتح باستيل", code: "#FFFFF0", category: "pastel", tags: ["باستيل", "أصفر", "فاتح"], description: "لون أصفر فاتح باستيل ناعم" },
+                { name: "بنفسجي فاتح باستيل", code: "#E6E6FA", category: "pastel", tags: ["باستيل", "بنفسجي", "فاتح"], description: "لون بنفسجي فاتح باستيل ناعم" }
+            ],
+
+            // الألوان المعدنية (30+ لون)
+            metallic: [
+                { name: "ذهبي معدني", code: "#FFD700", category: "metallic", tags: ["معدني", "ذهب", "لامع"], description: "لون ذهبي معدني لامع وفاخر" },
+                { name: "فضي معدني", code: "#C0C0C0", category: "metallic", tags: ["معدني", "فضي", "لامع"], description: "لون فضي معدني لامع وأنيق" },
+                { name: "نحاسي معدني", code: "#B87333", category: "metallic", tags: ["معدني", "نحاس", "لامع"], description: "لون نحاسي معدني لامع ودافئ" },
+                { name: "برونزي معدني", code: "#CD7F32", category: "metallic", tags: ["معدني", "برونزي", "لامع"], description: "لون برونزي معدني لامع وقوي" },
+                { name: "بلاتيني معدني", code: "#E5E4E2", category: "metallic", tags: ["معدني", "بلاتيني", "لامع"], description: "لون بلاتيني معدني لامع وحديث" },
+                { name: "حديدي معدني", code: "#696969", category: "metallic", tags: ["معدني", "حديد", "قوي"], description: "لون حديدي معدني قوي ومتين" },
+                { name: "ألومنيوم معدني", code: "#D3D3D3", category: "metallic", tags: ["معدني", "ألومنيوم", "خفيف"], description: "لون ألومنيوم معدني خفيف ولامع" },
+                { name: "نيكل معدني", code: "#727472", category: "metallic", tags: ["معدني", "نيكل", "لامع"], description: "لون نيكل معدني لامع ومقاوم" },
+                { name: "كروم معدني", code: "#D4D4D4", category: "metallic", tags: ["معدني", "كروم", "لامع"], description: "لون كروم معدني لامع وحديث" },
+                { name: "تيتانيوم معدني", code: "#878681", category: "metallic", tags: ["معدني", "تيتانيوم", "قوي"], description: "لون تيتانيوم معدني قوي وخفيف" },
+                { name: "ذهبي فاتح معدني", code: "#FFEC8B", category: "metallic", tags: ["معدني", "ذهب", "فاتح"], description: "لون ذهبي فاتح معدني لامع" },
+                { name: "فضي فاتح معدني", code: "#D3D3D3", category: "metallic", tags: ["معدني", "فضي", "فاتح"], description: "لون فضي فاتح معدني لامع" },
+                { name: "نحاسي فاتح معدني", code: "#D2691E", category: "metallic", tags: ["معدني", "نحاس", "فاتح"], description: "لون نحاسي فاتح معدني لامع" },
+                { name: "برونزي فاتح معدني", code: "#CD7F32", category: "metallic", tags: ["معدني", "برونزي", "فاتح"], description: "لون برونزي فاتح معدني لامع" },
+                { name: "بلاتيني فاتح معدني", code: "#E5E4E2", category: "metallic", tags: ["معدني", "بلاتيني", "فاتح"], description: "لون بلاتيني فاتح معدني لامع" }
+            ],
+
+            // الألوان الثمينة (20+ لون)
+            precious: [
+                { name: "ألماس نقي", code: "#FFFFFF", category: "precious", tags: ["ألماس", "ثمين", "نقي"], description: "لون الألماس النقي اللامع" },
+                { name: "ذهب 24 قيراط", code: "#FFD700", category: "precious", tags: ["ذهب", "ثمين", "فاخر"], description: "لون الذهب عيار 24 قيراط" },
+                { name: "فضة استرليني", code: "#C0C0C0", category: "precious", tags: ["فضة", "ثمين", "أنيق"], description: "لون الفضة الاسترليني النقية" },
+                { name: "ياقوت أحمر", code: "#E0115F", category: "precious", tags: ["ياقوت", "أحمر", "ثمين"], description: "لون الياقوت الأحمر الثمين" },
+                { name: "زمرد أخضر", code: "#50C878", category: "precious", tags: ["زمرد", "أخضر", "ثمين"], description: "لون الزمرد الأخضر الثمين" },
+                { name: "زفير أزرق", code: "#0F52BA", category: "precious", tags: ["زفير", "أزرق", "ثمين"], description: "لون الزفير الأزرق الثمين" },
+                { name: "لؤلؤ أبيض", code: "#F8F8FF", category: "precious", tags: ["لؤلؤ", "أبيض", "ثمين"], description: "لون اللؤلؤ الأبيض الطبيعي" },
+                { name: "أوبال متعدد الألوان", code: "#8A2BE2", category: "precious", tags: ["أوبال", "متعدد", "ثمين"], description: "لون الأوبال متعدد الألوان" },
+                { name: "عقيق أحمر", code: "#FF4500", category: "precious", tags: ["عقيق", "أحمر", "ثمين"], description: "لون العقيق الأحمر الثمين" },
+                { name: "توباز أزرق", code: "#1E90FF", category: "precious", tags: ["توباز", "أزرق", "ثمين"], description: "لون التوباز الأزرق الثمين" },
+                { name: "جمشت بنفسجي", code: "#9966CC", category: "precious", tags: ["جمشت", "بنفسجي", "ثمين"], description: "لون الجمشت البنفسجي الثمين" },
+                { name: "سترين أصفر", code: "#FFD700", category: "precious", tags: ["سترين", "أصفر", "ثمين"], description: "لون السترين الأصفر الثمين" },
+                { name: "أكوامارين أزرق", code: "#7FFFD4", category: "precious", tags: ["أكوامارين", "أزرق", "ثمين"], description: "لون الأكوامارين الأزرق الثمين" },
+                { name: "تورمالين وردي", code: "#FF69B4", category: "precious", tags: ["تورمالين", "وردي", "ثمين"], description: "لون التورمالين الوردي الثمين" },
+                { name: "أونيكس أسود", code: "#000000", category: "precious", tags: ["أونيكس", "أسود", "ثمين"], description: "لون الأونيكس الأسود الثمين" }
+            ]
+        };
+
+        // متغيرات DOM
+        const rareColorsContainer = document.getElementById('rareColors');
+        const nightColorsContainer = document.getElementById('nightColors');
+        const sunriseColorsContainer = document.getElementById('sunriseColors');
+        const gradientColorsContainer = document.getElementById('gradientColors');
+        const glowingColorsContainer = document.getElementById('glowingColors');
+        const natureColorsContainer = document.getElementById('natureColors');
+        const warmColorsContainer = document.getElementById('warmColors');
+        const coolColorsContainer = document.getElementById('coolColors');
+        const pastelColorsContainer = document.getElementById('pastelColors');
+        const metallicColorsContainer = document.getElementById('metallicColors');
+
+        const filterButtons = document.querySelectorAll('.filter-btn');
+        const searchInput = document.getElementById('searchInput');
+        const searchBtn = document.getElementById('searchBtn');
+        const paletteColors = document.getElementById('paletteColors');
+        const clearPaletteBtn = document.getElementById('clearPalette');
+        const exportPaletteBtn = document.getElementById('exportPalette');
+        const copyAllCodesBtn = document.getElementById('copyAllCodes');
+        const randomPaletteBtn = document.getElementById('randomPalette');
+        const alertMessage = document.getElementById('alertMessage');
+        const backToTopBtn = document.getElementById('backToTop');
+
+        // عناصر نافذة النسخ
+        const copyModal = document.getElementById('copyModal');
+        const copyCodeDisplay = document.getElementById('copyCodeDisplay');
+        const copyConfirmBtn = document.getElementById('copyConfirmBtn');
+        const copyCancelBtn = document.getElementById('copyCancelBtn');
+
+        // عناصر الإحصائيات
+        const totalColorsElem = document.getElementById('totalColors');
+        const totalCategoriesElem = document.getElementById('totalCategories');
+        const favoriteCountElem = document.getElementById('favoriteCount');
+        const gradientCountElem = document.getElementById('gradientCount');
+
+        // عناصر عدد الألوان
+        const rareCountElem = document.getElementById('rareCount');
+        const nightCountElem = document.getElementById('nightCount');
+        const sunriseCountElem = document.getElementById('sunriseCount');
+        const gradientCountValueElem = document.getElementById('gradientCountValue');
+        const glowingCountElem = document.getElementById('glowingCount');
+        const natureCountElem = document.getElementById('natureCount');
+        const warmCountElem = document.getElementById('warmCount');
+        const coolCountElem = document.getElementById('coolCount');
+        const pastelCountElem = document.getElementById('pastelCount');
+        const metallicCountElem = document.getElementById('metallicCount');
+
+        // حالة التطبيق
+        let currentCategory = 'all';
+        let favoriteColors = JSON.parse(localStorage.getItem('favoriteColors')) || [];
+        let currentCopyText = '';
+        let currentCopyName = '';
+
+        // تهيئة التطبيق
+        document.addEventListener('DOMContentLoaded', function () {
+            createStarryBackground();
+            updateStats();
+            renderAllColors();
+            setupEventListeners();
+            updatePalette();
+            setupBackToTop();
+        });
+
+        // إنشاء خلفية النجوم
+        function createStarryBackground() {
+            const starryBg = document.getElementById('starryBg');
+            const starCount = 300;
+
+            for (let i = 0; i < starCount; i++) {
+                const star = document.createElement('div');
+                star.style.position = 'absolute';
+                star.style.width = Math.random() * 3 + 'px';
+                star.style.height = star.style.width;
+                star.style.backgroundColor = 'white';
+                star.style.borderRadius = '50%';
+                star.style.left = Math.random() * 100 + '%';
+                star.style.top = Math.random() * 100 + '%';
+                star.style.opacity = Math.random() * 0.8 + 0.2;
+                star.style.boxShadow = '0 0 10px white';
+
+                // إضافة تأرجح للنجوم
+                if (Math.random() > 0.7) {
+                    star.style.animation = `twinkle ${Math.random() * 3 + 2}s infinite alternate`;
+                }
+
+                starryBg.appendChild(star);
+            }
+
+            // إضافة CSS animation للنجوم
+            const style = document.createElement('style');
+            style.textContent = `
+                    @keyframes twinkle {
+                        0% { opacity: 0.2; }
+                        100% { opacity: 1; }
+                    }
+                `;
+            document.head.appendChild(style);
+        }
+
+        // إعداد زر العودة للأعلى
+        function setupBackToTop() {
+            window.addEventListener('scroll', function () {
+                if (window.pageYOffset > 300) {
+                    backToTopBtn.classList.add('visible');
+                } else {
+                    backToTopBtn.classList.remove('visible');
+                }
+            });
+
+            backToTopBtn.addEventListener('click', function () {
+                window.scrollTo({ top: 0, behavior: 'smooth' });
+            });
+        }
+
+        // تحديث الإحصائيات
+        function updateStats() {
+            let totalColors = 0;
+            const categories = new Set();
+
+            // حساب العدد الإجمالي للألوان
+            for (const category in allColors) {
+                totalColors += allColors[category].length;
+                categories.add(category);
+            }
+
+            const favoriteCount = favoriteColors.length;
+            const gradientCount = allColors.gradient.length;
+
+            totalColorsElem.textContent = totalColors;
+            totalCategoriesElem.textContent = categories.size;
+            favoriteCountElem.textContent = favoriteCount;
+            gradientCountElem.textContent = gradientCount;
+        }
+
+        // عرض جميع الألوان
+        function renderAllColors() {
+            renderRareColors();
+            renderNightColors();
+            renderSunriseColors();
+            renderGradientColors();
+            renderGlowingColors();
+            renderNatureColors();
+            renderWarmColors();
+            renderCoolColors();
+            renderPastelColors();
+            renderMetallicColors();
+        }
+
+        // عرض الألوان النادرة
+        function renderRareColors() {
+            rareColorsContainer.innerHTML = '';
+            rareCountElem.textContent = `${allColors.rare.length} لون`;
+
+            allColors.rare.forEach(color => {
+                const colorCard = createColorCard(color, 'rare');
+                rareColorsContainer.appendChild(colorCard);
+            });
+        }
+
+        // عرض ألوان الليل
+        function renderNightColors() {
+            nightColorsContainer.innerHTML = '';
+            nightCountElem.textContent = `${allColors.night.length} لون`;
+
+            allColors.night.forEach(color => {
+                const colorCard = createColorCard(color, 'night');
+                nightColorsContainer.appendChild(colorCard);
+            });
+        }
+
+        // عرض ألوان شروق الشمس
+        function renderSunriseColors() {
+            sunriseColorsContainer.innerHTML = '';
+            sunriseCountElem.textContent = `${allColors.sunrise.length} لون`;
+
+            allColors.sunrise.forEach(color => {
+                const colorCard = createColorCard(color, 'sunrise');
+                sunriseColorsContainer.appendChild(colorCard);
+            });
+        }
+
+        // عرض التدرجات
+        function renderGradientColors() {
+            gradientColorsContainer.innerHTML = '';
+            gradientCountValueElem.textContent = `${allColors.gradient.length} لون`;
+
+            allColors.gradient.forEach(color => {
+                const colorCard = createColorCard(color, 'gradient');
+                gradientColorsContainer.appendChild(colorCard);
+            });
+        }
+
+        // عرض الألوان المضيئة
+        function renderGlowingColors() {
+            glowingColorsContainer.innerHTML = '';
+            glowingCountElem.textContent = `${allColors.glowing.length} لون`;
+
+            allColors.glowing.forEach(color => {
+                const colorCard = createColorCard(color, 'glowing');
+                glowingColorsContainer.appendChild(colorCard);
+            });
+        }
+
+        // عرض الألوان الطبيعية
+        function renderNatureColors() {
+            natureColorsContainer.innerHTML = '';
+            natureCountElem.textContent = `${allColors.nature.length} لون`;
+
+            allColors.nature.forEach(color => {
+                const colorCard = createColorCard(color, 'nature');
+                natureColorsContainer.appendChild(colorCard);
+            });
+        }
+
+        // عرض الألوان الدافئة
+        function renderWarmColors() {
+            warmColorsContainer.innerHTML = '';
+            warmCountElem.textContent = `${allColors.warm.length} لون`;
+
+            allColors.warm.forEach(color => {
+                const colorCard = createColorCard(color, 'warm');
+                warmColorsContainer.appendChild(colorCard);
+            });
+        }
+
+        // عرض الألوان الباردة
+        function renderCoolColors() {
+            coolColorsContainer.innerHTML = '';
+            coolCountElem.textContent = `${allColors.cool.length} لون`;
+
+            allColors.cool.forEach(color => {
+                const colorCard = createColorCard(color, 'cool');
+                coolColorsContainer.appendChild(colorCard);
+            });
+        }
+
+        // عرض الألوان الباستيل
+        function renderPastelColors() {
+            pastelColorsContainer.innerHTML = '';
+            pastelCountElem.textContent = `${allColors.pastel.length} لون`;
+
+            allColors.pastel.forEach(color => {
+                const colorCard = createColorCard(color, 'pastel');
+                pastelColorsContainer.appendChild(colorCard);
+            });
+        }
+
+        // عرض الألوان المعدنية
+        function renderMetallicColors() {
+            metallicColorsContainer.innerHTML = '';
+            metallicCountElem.textContent = `${allColors.metallic.length} لون`;
+
+            allColors.metallic.forEach(color => {
+                const colorCard = createColorCard(color, 'metallic');
+                metallicColorsContainer.appendChild(colorCard);
+            });
+        }
+
+        // إنشاء بطاقة لون
+        function createColorCard(color, type) {
+            const colorCard = document.createElement('div');
+            colorCard.className = 'color-card';
+
+            let previewStyle = '';
+            let code = '';
+            let displayCode = '';
+
+            // تحديد نمط المعاينة حسب نوع اللون
+            switch (type) {
+                case 'rare':
+                case 'nature':
+                case 'warm':
+                case 'cool':
+                case 'pastel':
+                case 'metallic':
+                case 'precious':
+                    previewStyle = `background: ${color.code};`;
+                    code = color.code;
+                    displayCode = color.code;
+                    break;
+                case 'night':
+                    previewStyle = `background: linear-gradient(135deg, ${color.color1}, ${color.color2}, ${color.color3}${color.color4 ? `, ${color.color4}` : ''}); --color1: ${color.color1}; --color2: ${color.color2}; --color3: ${color.color3};`;
+                    code = `linear-gradient(135deg, ${color.color1}, ${color.color2}, ${color.color3}${color.color4 ? `, ${color.color4}` : ''})`;
+                    displayCode = `${color.color1}, ${color.color2}, ${color.color3}`;
+                    break;
+                case 'sunrise':
+                    previewStyle = `background: linear-gradient(135deg, ${color.color1}, ${color.color2}, ${color.color3}, ${color.color4}); --color1: ${color.color1}; --color2: ${color.color2}; --color3: ${color.color3}; --color4: ${color.color4};`;
+                    code = `linear-gradient(135deg, ${color.color1}, ${color.color2}, ${color.color3}, ${color.color4})`;
+                    displayCode = `${color.color1}, ${color.color2}, ${color.color3}, ${color.color4}`;
+                    break;
+                case 'gradient':
+                    previewStyle = `background: ${color.gradient}; --gradient: ${color.gradient};`;
+                    code = color.gradient;
+                    displayCode = color.gradient;
+                    break;
+                case 'glowing':
+                    previewStyle = `background: ${color.color}; --color: ${color.color};`;
+                    code = color.color;
+                    displayCode = color.color;
+                    break;
+            }
+
+            colorCard.innerHTML = `
+                    <div class="color-preview" style="${previewStyle}">
+                        <div class="color-code">${getShortCode(displayCode)}</div>
+                    </div>
+                    <div class="color-info">
+                        <div class="color-name">${color.name}</div>
+                        <div class="color-category">${getCategoryName(type)}</div>
+                        <p style="color: #b8b8ff; margin-top: 10px; font-size: 0.95rem;">${color.description}</p>
+                        <div class="color-tags">
+                            ${color.tags.map(tag => `<span class="color-tag">${tag}</span>`).join('')}
+                        </div>
+                        <div class="color-actions">
+                            <button class="color-action-btn copy-btn" data-code="${code}" data-name="${color.name}">
+                                <i class="fas fa-copy"></i> نسخ الكود
+                            </button>
+                            <button class="color-action-btn add-btn" data-color='${JSON.stringify(color).replace(/'/g, "&#39;")}' data-type="${type}">
+                                <i class="fas fa-plus"></i> إضافة للوحة
+                            </button>
+                        </div>
+                    </div>
+                `;
+
+            // إضافة مستمعي الأحداث للأزرار داخل البطاقة
+            const copyBtn = colorCard.querySelector('.copy-btn');
+            const addBtn = colorCard.querySelector('.add-btn');
+
+            copyBtn.addEventListener('click', function (e) {
+                e.stopPropagation();
+                const code = this.getAttribute('data-code');
+                const name = this.getAttribute('data-name');
+                showCopyModal(code, name);
+            });
+
+            addBtn.addEventListener('click', function (e) {
+                e.stopPropagation();
+                const colorData = JSON.parse(this.getAttribute('data-color').replace(/&#39;/g, "'"));
+                const type = this.getAttribute('data-type');
+                addToPalette(colorData, type);
+            });
+
+            return colorCard;
+        }
+
+        // اختصار الكود الطويل
+        function getShortCode(code) {
+            if (code.length > 30) {
+                return code.substring(0, 27) + '...';
+            }
+            return code;
+        }
+
+        // الحصول على اسم الفئة بالعربية
+        function getCategoryName(category) {
+            const categoryNames = {
+                'rare': 'نادر',
+                'night': 'ليل',
+                'sunrise': 'شروق الشمس',
+                'gradient': 'تدرج',
+                'glowing': 'مضيء',
+                'nature': 'طبيعي',
+                'warm': 'دافئ',
+                'cool': 'بارد',
+                'pastel': 'باستيل',
+                'metallic': 'معدني',
+                'precious': 'ثمين'
+            };
+
+            return categoryNames[category] || category;
+        }
+
+        // إعداد مستمعي الأحداث
+        function setupEventListeners() {
+            // أحداث أزرار التصفية
+            filterButtons.forEach(button => {
+                button.addEventListener('click', function () {
+                    // إزالة الفعالية من جميع الأزرار
+                    filterButtons.forEach(btn => btn.classList.remove('active'));
+                    // إضافة الفعالية للزر المختار
+                    this.classList.add('active');
+
+                    // تحديث الفئة الحالية
+                    currentCategory = this.getAttribute('data-category');
+
+                    // تصفية الألوان
+                    filterColorsByCategory(currentCategory);
+                });
+            });
+
+            // حدث البحث
+            searchBtn.addEventListener('click', performSearch);
+            searchInput.addEventListener('keyup', function (e) {
+                if (e.key === 'Enter') {
+                    performSearch();
+                }
+            });
+
+            // حدث مسح اللوحة
+            clearPaletteBtn.addEventListener('click', function () {
+                if (confirm('هل أنت متأكد من رغبتك في مسح جميع الألوان من اللوحة؟')) {
+                    favoriteColors = [];
+                    localStorage.setItem('favoriteColors', JSON.stringify(favoriteColors));
+                    updatePalette();
+                    updateStats();
+                    showAlert('تم مسح لوحة الألوان المفضلة');
+                }
+            });
+
+            // حدث تصدير اللوحة
+            exportPaletteBtn.addEventListener('click', function () {
+                exportPalette();
+            });
+
+            // حدث نسخ جميع الأكواد
+            copyAllCodesBtn.addEventListener('click', function () {
+                copyAllColorCodes();
+            });
+
+            // حدث إنشاء لوحة عشوائية
+            randomPaletteBtn.addEventListener('click', function () {
+                generateRandomPalette();
+            });
+
+            // أحداث نافذة النسخ
+            copyConfirmBtn.addEventListener('click', function () {
+                copyToClipboard(currentCopyText);
+                copyModal.classList.remove('active');
+                showAlert(`تم نسخ كود ${currentCopyName} إلى الحافظة`);
+            });
+
+            copyCancelBtn.addEventListener('click', function () {
+                copyModal.classList.remove('active');
+            });
+
+            // إغلاق نافذة النسخ عند النقر خارجها
+            copyModal.addEventListener('click', function (e) {
+                if (e.target === copyModal) {
+                    copyModal.classList.remove('active');
+                }
+            });
+        }
+
+        // عرض نافذة النسخ
+        function showCopyModal(code, name) {
+            currentCopyText = code;
+            currentCopyName = name;
+            copyCodeDisplay.textContent = code;
+            copyModal.classList.add('active');
+        }
+
+        // نسخ النص إلى الحافظة (طريقة محسنة)
+        function copyToClipboard(text) {
+            // طريقة 1: استخدام Clipboard API (الأحدث)
+            if (navigator.clipboard && window.isSecureContext) {
+                navigator.clipboard.writeText(text)
+                    .then(() => {
+                        console.log('تم النسخ باستخدام Clipboard API');
+                    })
+                    .catch(err => {
+                        console.error('فشل النسخ باستخدام Clipboard API:', err);
+                        // الانتقال إلى الطريقة البديلة
+                        fallbackCopyTextToClipboard(text);
+                    });
+            } else {
+                // طريقة 2: استخدام الطريقة القديمة
+                fallbackCopyTextToClipboard(text);
+            }
+        }
+
+        // الطريقة البديلة للنسخ
+        function fallbackCopyTextToClipboard(text) {
+            // إنشاء عنصر نصي مؤقت
+            const textArea = document.createElement("textarea");
+            textArea.value = text;
+
+            // جعل العنصر خارج الشاشة
+            textArea.style.position = "fixed";
+            textArea.style.left = "-999999px";
+            textArea.style.top = "-999999px";
+            document.body.appendChild(textArea);
+
+            // تحديد النص ونسخه
+            textArea.focus();
+            textArea.select();
+
+            try {
+                const successful = document.execCommand('copy');
+                if (!successful) {
+                    console.error('فشل النسخ باستخدام execCommand');
+                    // طريقة الطوارئ: عرض النص للمستخدم لنسخه يدوياً
+                    alert(`الكود: ${text}\n\nتم فتح نافذة للنسخ. يرجى نسخ النص أعلاه يدوياً.`);
+                } else {
+                    console.log('تم النسخ باستخدام execCommand');
+                }
+            } catch (err) {
+                console.error('فشل النسخ:', err);
+                // طريقة الطوارئ
+                alert(`الكود: ${text}\n\nتم فتح نافذة للنسخ. يرجى نسخ النص أعلاه يدوياً.`);
+            }
+
+            // إزالة العنصر المؤقت
+            document.body.removeChild(textArea);
+        }
+
+        // عرض رسالة التنبيه
+        function showAlert(message) {
+            alertMessage.textContent = message;
+            alertMessage.classList.add('show');
+
+            setTimeout(() => {
+                alertMessage.classList.remove('show');
+            }, 3000);
+        }
+
+        // تصفية الألوان حسب الفئة
+        function filterColorsByCategory(category) {
+            // إخفاء جميع الأقسام أولاً
+            document.getElementById('rareSection').style.display = 'none';
+            document.getElementById('nightSection').style.display = 'none';
+            document.getElementById('sunriseSection').style.display = 'none';
+            document.getElementById('gradientSection').style.display = 'none';
+            document.getElementById('glowingSection').style.display = 'none';
+            document.getElementById('natureSection').style.display = 'none';
+            document.getElementById('warmSection').style.display = 'none';
+            document.getElementById('coolSection').style.display = 'none';
+            document.getElementById('pastelSection').style.display = 'none';
+            document.getElementById('metallicSection').style.display = 'none';
+
+            // إذا كان الكل، عرض كل الأقسام
+            if (category === 'all') {
+                document.getElementById('rareSection').style.display = 'block';
+                document.getElementById('nightSection').style.display = 'block';
+                document.getElementById('sunriseSection').style.display = 'block';
+                document.getElementById('gradientSection').style.display = 'block';
+                document.getElementById('glowingSection').style.display = 'block';
+                document.getElementById('natureSection').style.display = 'block';
+                document.getElementById('warmSection').style.display = 'block';
+                document.getElementById('coolSection').style.display = 'block';
+                document.getElementById('pastelSection').style.display = 'block';
+                document.getElementById('metallicSection').style.display = 'block';
+                return;
+            }
+
+            // عرض الأقسام المناسبة للفئة
+            if (category === 'rare' || category === 'precious') {
+                document.getElementById('rareSection').style.display = 'block';
+            }
+            if (category === 'night') {
+                document.getElementById('nightSection').style.display = 'block';
+            }
+            if (category === 'sunrise' || category === 'warm') {
+                document.getElementById('sunriseSection').style.display = 'block';
+                document.getElementById('warmSection').style.display = 'block';
+            }
+            if (category === 'gradient') {
+                document.getElementById('gradientSection').style.display = 'block';
+            }
+            if (category === 'glowing') {
+                document.getElementById('glowingSection').style.display = 'block';
+            }
+            if (category === 'nature') {
+                document.getElementById('natureSection').style.display = 'block';
+            }
+            if (category === 'cool') {
+                document.getElementById('coolSection').style.display = 'block';
+            }
+            if (category === 'pastel') {
+                document.getElementById('pastelSection').style.display = 'block';
+            }
+            if (category === 'metallic') {
+                document.getElementById('metallicSection').style.display = 'block';
+            }
+        }
+
+        // تنفيذ البحث
+        function performSearch() {
+            const searchTerm = searchInput.value.toLowerCase().trim();
+
+            if (searchTerm === '') {
+                // إعادة عرض جميع الألوان
+                renderAllColors();
+                // عرض جميع الأقسام
+                document.getElementById('rareSection').style.display = 'block';
+                document.getElementById('nightSection').style.display = 'block';
+                document.getElementById('sunriseSection').style.display = 'block';
+                document.getElementById('gradientSection').style.display = 'block';
+                document.getElementById('glowingSection').style.display = 'block';
+                document.getElementById('natureSection').style.display = 'block';
+                document.getElementById('warmSection').style.display = 'block';
+                document.getElementById('coolSection').style.display = 'block';
+                document.getElementById('pastelSection').style.display = 'block';
+                document.getElementById('metallicSection').style.display = 'block';
+                return;
+            }
+
+            // البحث في جميع الألوان
+            const allColorsList = [];
+            for (const category in allColors) {
+                allColors[category].forEach(color => {
+                    allColorsList.push({ ...color, category: category });
+                });
+            }
+
+            const filteredColors = allColorsList.filter(color => {
+                return color.name.toLowerCase().includes(searchTerm) ||
+                    (color.code && color.code.toLowerCase().includes(searchTerm)) ||
+                    (color.color && color.color.toLowerCase().includes(searchTerm)) ||
+                    (color.gradient && color.gradient.toLowerCase().includes(searchTerm)) ||
+                    (color.color1 && color.color1.toLowerCase().includes(searchTerm)) ||
+                    color.tags.some(tag => tag.toLowerCase().includes(searchTerm)) ||
+                    color.description.toLowerCase().includes(searchTerm);
+            });
+
+            // إخفاء جميع الأقسام أولاً
+            document.getElementById('rareSection').style.display = 'none';
+            document.getElementById('nightSection').style.display = 'none';
+            document.getElementById('sunriseSection').style.display = 'none';
+            document.getElementById('gradientSection').style.display = 'none';
+            document.getElementById('glowingSection').style.display = 'none';
+            document.getElementById('natureSection').style.display = 'none';
+            document.getElementById('warmSection').style.display = 'none';
+            document.getElementById('coolSection').style.display = 'none';
+            document.getElementById('pastelSection').style.display = 'none';
+            document.getElementById('metallicSection').style.display = 'none';
+
+            // تصفية الألوان حسب النتائج
+            const rareResults = filteredColors.filter(color => color.category === 'rare');
+            const nightResults = filteredColors.filter(color => color.category === 'night');
+            const sunriseResults = filteredColors.filter(color => color.category === 'sunrise');
+            const gradientResults = filteredColors.filter(color => color.category === 'gradient');
+            const glowingResults = filteredColors.filter(color => color.category === 'glowing');
+            const natureResults = filteredColors.filter(color => color.category === 'nature');
+            const warmResults = filteredColors.filter(color => color.category === 'warm');
+            const coolResults = filteredColors.filter(color => color.category === 'cool');
+            const pastelResults = filteredColors.filter(color => color.category === 'pastel');
+            const metallicResults = filteredColors.filter(color => color.category === 'metallic');
+            const preciousResults = filteredColors.filter(color => color.category === 'precious');
+
+            // عرض الأقسام التي تحتوي على نتائج فقط
+            if (rareResults.length > 0 || preciousResults.length > 0) {
+                document.getElementById('rareSection').style.display = 'block';
+                renderFilteredColors([...rareResults, ...preciousResults], 'rareColors', 'rare');
+                document.getElementById('rareCount').textContent = `${rareResults.length + preciousResults.length} لون`;
+            }
+
+            if (nightResults.length > 0) {
+                document.getElementById('nightSection').style.display = 'block';
+                renderFilteredColors(nightResults, 'nightColors', 'night');
+                document.getElementById('nightCount').textContent = `${nightResults.length} لون`;
+            }
+
+            if (sunriseResults.length > 0) {
+                document.getElementById('sunriseSection').style.display = 'block';
+                renderFilteredColors(sunriseResults, 'sunriseColors', 'sunrise');
+                document.getElementById('sunriseCount').textContent = `${sunriseResults.length} لون`;
+            }
+
+            if (gradientResults.length > 0) {
+                document.getElementById('gradientSection').style.display = 'block';
+                renderFilteredColors(gradientResults, 'gradientColors', 'gradient');
+                document.getElementById('gradientCountValue').textContent = `${gradientResults.length} لون`;
+            }
+
+            if (glowingResults.length > 0) {
+                document.getElementById('glowingSection').style.display = 'block';
+                renderFilteredColors(glowingResults, 'glowingColors', 'glowing');
+                document.getElementById('glowingCount').textContent = `${glowingResults.length} لون`;
+            }
+
+            if (natureResults.length > 0) {
+                document.getElementById('natureSection').style.display = 'block';
+                renderFilteredColors(natureResults, 'natureColors', 'nature');
+                document.getElementById('natureCount').textContent = `${natureResults.length} لون`;
+            }
+
+            if (warmResults.length > 0) {
+                document.getElementById('warmSection').style.display = 'block';
+                renderFilteredColors(warmResults, 'warmColors', 'warm');
+                document.getElementById('warmCount').textContent = `${warmResults.length} لون`;
+            }
+
+            if (coolResults.length > 0) {
+                document.getElementById('coolSection').style.display = 'block';
+                renderFilteredColors(coolResults, 'coolColors', 'cool');
+                document.getElementById('coolCount').textContent = `${coolResults.length} لون`;
+            }
+
+            if (pastelResults.length > 0) {
+                document.getElementById('pastelSection').style.display = 'block';
+                renderFilteredColors(pastelResults, 'pastelColors', 'pastel');
+                document.getElementById('pastelCount').textContent = `${pastelResults.length} لون`;
+            }
+
+            if (metallicResults.length > 0) {
+                document.getElementById('metallicSection').style.display = 'block';
+                renderFilteredColors(metallicResults, 'metallicColors', 'metallic');
+                document.getElementById('metallicCount').textContent = `${metallicResults.length} لون`;
+            }
+        }
+
+        // عرض الألوان المصفاة
+        function renderFilteredColors(colors, containerId, type) {
+            const container = document.getElementById(containerId);
+            container.innerHTML = '';
+
+            colors.forEach(color => {
+                const colorCard = createColorCard(color, type);
+                container.appendChild(colorCard);
+            });
+        }
+
+        // إضافة لون إلى اللوحة
+        function addToPalette(colorData, type) {
+            // التحقق إذا كان اللون موجوداً بالفعل
+            const exists = favoriteColors.some(favColor => {
+                if (type === 'night' || type === 'sunrise') {
+                    return favColor.name === colorData.name;
+                }
+                if (type === 'gradient') {
+                    return favColor.gradient === colorData.gradient;
+                }
+                if (type === 'glowing') {
+                    return favColor.color === colorData.color;
+                }
+                return favColor.code === colorData.code;
+            });
+
+            if (!exists) {
+                // إضافة معلومات النوع للون
+                const colorToAdd = { ...colorData, type: type };
+                favoriteColors.push(colorToAdd);
+
+                // حفظ في التخزين المحلي
+                localStorage.setItem('favoriteColors', JSON.stringify(favoriteColors));
+
+                // تحديث اللوحة والإحصائيات
+                updatePalette();
+                updateStats();
+                showAlert(`تم إضافة ${colorData.name} إلى اللوحة`);
+            } else {
+                showAlert('هذا اللون موجود بالفعل في اللوحة');
+            }
+        }
+
+        // تحديث لوحة الألوان
+        function updatePalette() {
+            paletteColors.innerHTML = '';
+
+            if (favoriteColors.length === 0) {
+                paletteColors.innerHTML = `
+                        <div class="empty-palette" style="display: flex; align-items: center; justify-content: center; width: 100%; color: #b8b8ff; font-style: italic; font-size: 1.3rem;">
+                            <i class="fas fa-star" style="margin-left: 10px;"></i> انقر على أي لون لإضافته إلى اللوحة
+                        </div>
+                    `;
+                return;
+            }
+
+            // عرض الألوان المفضلة
+            favoriteColors.forEach((color, index) => {
+                const paletteColor = document.createElement('div');
+                paletteColor.className = 'palette-color';
+
+                // تحديد لون الخلفية حسب النوع
+                let bgColor = '#333';
+                let colorCode = '';
+
+                switch (color.type) {
+                    case 'rare':
+                    case 'nature':
+                    case 'warm':
+                    case 'cool':
+                    case 'pastel':
+                    case 'metallic':
+                    case 'precious':
+                        bgColor = color.code;
+                        colorCode = color.code;
+                        break;
+                    case 'night':
+                        bgColor = `linear-gradient(135deg, ${color.color1}, ${color.color2}, ${color.color3})`;
+                        colorCode = `${color.color1}`;
+                        break;
+                    case 'sunrise':
+                        bgColor = `linear-gradient(135deg, ${color.color1}, ${color.color2}, ${color.color3}, ${color.color4})`;
+                        colorCode = `${color.color1}`;
+                        break;
+                    case 'gradient':
+                        bgColor = color.gradient;
+                        colorCode = color.gradient.substring(0, 15) + '...';
+                        break;
+                    case 'glowing':
+                        bgColor = color.color;
+                        colorCode = color.color;
+                        break;
+                }
+
+                paletteColor.style.background = bgColor;
+                paletteColor.title = color.name;
+
+                paletteColor.innerHTML = `
+                        <div class="palette-color-code">${colorCode}</div>
+                    `;
+
+                // إضافة حدث النقر على لون اللوحة
+                paletteColor.addEventListener('click', function (e) {
+                    e.stopPropagation();
+
+                    // تحديد الكود المناسب للنسخ
+                    let codeToCopy = '';
+                    switch (color.type) {
+                        case 'rare':
+                        case 'nature':
+                        case 'warm':
+                        case 'cool':
+                        case 'pastel':
+                        case 'metallic':
+                        case 'precious':
+                        case 'glowing':
+                            codeToCopy = color.code || color.color;
+                            break;
+                        case 'night':
+                            codeToCopy = `linear-gradient(135deg, ${color.color1}, ${color.color2}, ${color.color3})`;
+                            break;
+                        case 'sunrise':
+                            codeToCopy = `linear-gradient(135deg, ${color.color1}, ${color.color2}, ${color.color3}, ${color.color4})`;
+                            break;
+                        case 'gradient':
+                            codeToCopy = color.gradient;
+                            break;
+                    }
+
+                    showCopyModal(codeToCopy, color.name);
+                });
+
+                paletteColors.appendChild(paletteColor);
+            });
+        }
+
+        // تصدير اللوحة
+        function exportPalette() {
+            if (favoriteColors.length === 0) {
+                showAlert('لا توجد ألوان في اللوحة للتصدير');
+                return;
+            }
+
+            let exportContent = `/* لوحة الألوان المفضلة - موسوعة الألوان الشاملة */
+/* تم إنشاؤها في ${new Date().toLocaleDateString('ar-SA')} */
+\n`;
+
+            favoriteColors.forEach((color, index) => {
+                exportContent += `/* ${color.name} */\n`;
+
+                switch (color.type) {
+                    case 'rare':
+                    case 'nature':
+                    case 'warm':
+                    case 'cool':
+                    case 'pastel':
+                    case 'metallic':
+                    case 'precious':
+                    case 'glowing':
+                        exportContent += `--color-${index + 1}: ${color.code || color.color};\n`;
+                        break;
+                    case 'night':
+                        exportContent += `--color-${index + 1}: linear-gradient(135deg, ${color.color1}, ${color.color2}, ${color.color3});\n`;
+                        break;
+                    case 'sunrise':
+                        exportContent += `--color-${index + 1}: linear-gradient(135deg, ${color.color1}, ${color.color2}, ${color.color3}, ${color.color4});\n`;
+                        break;
+                    case 'gradient':
+                        exportContent += `--color-${index + 1}: ${color.gradient};\n`;
+                        break;
+                }
+
+                exportContent += '\n';
+            });
+
+            // إنشاء ملف للتحميل
+            const blob = new Blob([exportContent], { type: 'text/css' });
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            a.href = url;
+            a.download = 'my-color-palette.css';
+            document.body.appendChild(a);
+            a.click();
+            document.body.removeChild(a);
+            URL.revokeObjectURL(url);
+
+            showAlert(`تم تصدير ${favoriteColors.length} لون إلى ملف CSS`);
+        }
+
+        // نسخ جميع أكواد الألوان
+        function copyAllColorCodes() {
+            let allCodes = `/* جميع الألوان - موسوعة الألوان الشاملة */\n\n`;
+            let totalColors = 0;
+
+            for (const category in allColors) {
+                allCodes += `/* ${getCategoryName(category)} */\n`;
+
+                allColors[category].forEach(color => {
+                    totalColors++;
+
+                    switch (category) {
+                        case 'rare':
+                        case 'nature':
+                        case 'warm':
+                        case 'cool':
+                        case 'pastel':
+                        case 'metallic':
+                        case 'precious':
+                            allCodes += `${color.name}: ${color.code}\n`;
+                            break;
+                        case 'night':
+                            allCodes += `${color.name}: linear-gradient(135deg, ${color.color1}, ${color.color2}, ${color.color3})\n`;
+                            break;
+                        case 'sunrise':
+                            allCodes += `${color.name}: linear-gradient(135deg, ${color.color1}, ${color.color2}, ${color.color3}, ${color.color4})\n`;
+                            break;
+                        case 'gradient':
+                            allCodes += `${color.name}: ${color.gradient}\n`;
+                            break;
+                        case 'glowing':
+                            allCodes += `${color.name}: ${color.color}\n`;
+                            break;
+                    }
+                });
+
+                allCodes += '\n';
+            }
+
+            showCopyModal(allCodes, 'جميع الأكواد');
+        }
+
+        // إنشاء لوحة عشوائية
+        function generateRandomPalette() {
+            // مسح اللوحة الحالية
+            favoriteColors = [];
+
+            // إنشاء لوحة عشوائية من 8 ألوان من فئات مختلفة
+            const categories = ['rare', 'night', 'sunrise', 'gradient', 'glowing', 'nature', 'warm', 'cool', 'pastel', 'metallic'];
+            const usedIndices = {};
+
+            // إضافة 8 ألوان عشوائية
+            for (let i = 0; i < 8; i++) {
+                const randomCategory = categories[Math.floor(Math.random() * categories.length)];
+                const colors = allColors[randomCategory];
+                if (colors.length > 0) {
+                    const randomIndex = Math.floor(Math.random() * colors.length);
+                    const color = colors[randomIndex];
+
+                    // التحقق من عدم تكرار اللون
+                    const isDuplicate = favoriteColors.some(favColor => {
+                        if (randomCategory === 'night' || randomCategory === 'sunrise') {
+                            return favColor.name === color.name;
+                        }
+                        if (randomCategory === 'gradient') {
+                            return favColor.gradient === color.gradient;
+                        }
+                        if (randomCategory === 'glowing') {
+                            return favColor.color === color.color;
+                        }
+                        return favColor.code === color.code;
+                    });
+
+                    if (!isDuplicate) {
+                        const colorToAdd = { ...color, type: randomCategory };
+                        favoriteColors.push(colorToAdd);
+                    } else {
+                        i--; // حاول مرة أخرى
+                    }
+                } else {
+                    i--; // حاول مرة أخرى
+                }
+            }
+
+            localStorage.setItem('favoriteColors', JSON.stringify(favoriteColors));
+            updatePalette();
+            updateStats();
+            showAlert(`تم إنشاء لوحة عشوائية جديدة تحتوي على ${favoriteColors.length} لون`);
+        }
+    </script>
+</body>
+</html>
